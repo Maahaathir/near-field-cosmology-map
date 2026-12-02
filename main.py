@@ -485,7 +485,7 @@ def build_3d_map(df: pd.DataFrame, refs_df: pd.DataFrame) -> go.Figure:
     add_frame_traces("h", True)
     add_frame_traces("lg", False)
 
-    # Pre-allocated highlight marker trace (updated via Plotly.restyle without rebuilding WebGL!)
+    # Pre-allocated highlight marker trace (updated via Plotly.restyle without rebuilding WebGL)
     fig.add_trace(
         go.Scatter3d(
             x=[],
@@ -657,18 +657,35 @@ if __name__ == "__main__":
     df_main, refs_main = process_data(INPUT_CSV)
     figure = build_3d_map(df_main, refs_main)
 
+    # Put reference structures first, then all 1,081 galaxies cleanly serialized
     search_dict = {}
-    for _, row in df_main.iterrows():
-        search_dict[row["name"]] = {
-            "h": {"x": row["Z_h"], "y": row["Y_h"], "z": row["X_h"]},
-            "lg": {"x": row["Z_lg"], "y": row["Y_lg"], "z": row["X_lg"]},
-        }
     for _, row in refs_main.iterrows():
-        search_dict[row["name"]] = {
-            "h": {"x": row["Z_h"], "y": row["Y_h"], "z": row["X_h"]},
-            "lg": {"x": row["Z_lg"], "y": row["Y_lg"], "z": row["X_lg"]},
+        search_dict[str(row["name"]).strip()] = {
+            "h": {
+                "x": float(row["Z_h"]),
+                "y": float(row["Y_h"]),
+                "z": float(row["X_h"]),
+            },
+            "lg": {
+                "x": float(row["Z_lg"]),
+                "y": float(row["Y_lg"]),
+                "z": float(row["X_lg"]),
+            },
         }
-    search_json = json.dumps(search_dict)
+    for _, row in df_main.iterrows():
+        search_dict[str(row["name"]).strip()] = {
+            "h": {
+                "x": float(row["Z_h"]),
+                "y": float(row["Y_h"]),
+                "z": float(row["X_h"]),
+            },
+            "lg": {
+                "x": float(row["Z_lg"]),
+                "y": float(row["Y_lg"]),
+                "z": float(row["X_lg"]),
+            },
+        }
+    search_json = json.dumps(search_dict, allow_nan=False)
 
     plotly_html = figure.to_html(
         full_html=False, include_plotlyjs="cdn", div_id="plotly-graph"
@@ -688,17 +705,62 @@ if __name__ == "__main__":
                 top: 50px;
                 left: 10px;
                 z-index: 1000;
-                background: rgba(30, 30, 30, 0.85);
+                background: rgba(25, 25, 25, 0.92);
                 padding: 10px;
                 border-radius: 8px;
                 border: 1px solid #444;
-                box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+                box-shadow: 0 4px 12px rgba(0,0,0,0.7);
                 display: flex;
                 align-items: center;
-                gap: 5px;
+                gap: 6px;
             }
-            #searchBox { padding: 6px; width: 190px; background: #222; color: white; border: 1px solid #777; border-radius: 4px; }
-            #viewBtn, #resetBtn { padding: 6px 10px; border: none; cursor: pointer; font-weight: bold; border-radius: 4px; transition: 0.2s; }
+            #search-wrapper { position: relative; }
+            #searchBox {
+                padding: 6px 8px;
+                width: 210px;
+                background: #1a1a1a;
+                color: white;
+                border: 1px solid #666;
+                border-radius: 4px;
+                font-size: 13px;
+                outline: none;
+            }
+            #searchBox:focus { border-color: #00ffff; }
+            #dropdown-list {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                max-height: 280px;
+                overflow-y: auto;
+                background: #181818;
+                border: 1px solid #555;
+                border-top: none;
+                border-radius: 0 0 6px 6px;
+                z-index: 2000;
+                display: none;
+            }
+            .dropdown-item {
+                padding: 6px 10px;
+                font-size: 12px;
+                color: #eee;
+                cursor: pointer;
+                border-bottom: 1px solid #262626;
+            }
+            .dropdown-item:hover, .dropdown-item.active {
+                background: #00ffff;
+                color: #000;
+                font-weight: bold;
+            }
+            .dropdown-count {
+                padding: 4px 10px;
+                font-size: 10px;
+                color: #888;
+                background: #111;
+                position: sticky;
+                top: 0;
+            }
+            #viewBtn, #resetBtn { padding: 6px 10px; border: none; cursor: pointer; font-weight: bold; border-radius: 4px; transition: 0.2s; font-size: 12px; }
             #viewBtn { background: #00ffff; color: black; }
             #viewBtn:hover { background: #00cccc; }
             #resetBtn { background: #444; color: white; }
@@ -721,26 +783,75 @@ if __name__ == "__main__":
     </head>
     <body>
         <div id="search-container">
-            <input type="text" id="searchBox" list="galaxy-list" placeholder="Search for a galaxy...">
-            <datalist id="galaxy-list"></datalist>
+            <div id="search-wrapper">
+                <input type="text" id="searchBox" autocomplete="off" placeholder="Search 1,087 objects...">
+                <div id="dropdown-list"></div>
+            </div>
             <button id="viewBtn">View</button>
             <button id="resetBtn">Reset View</button>
         </div>
 
         <div id="nav-hint">
-            Left-drag: Rotate &nbsp;|&nbsp; Right-drag / Shift+drag: Pan freely &nbsp;|&nbsp; Click any galaxy: Set zoom target &nbsp;|&nbsp; Scroll: Zoom into target
+            Left-drag: Rotate &nbsp;|&nbsp; Right-drag / Shift+drag: Pan freely &nbsp;|&nbsp; Click any galaxy: Lock zoom center &nbsp;|&nbsp; Scroll: Zoom into target
         </div>
 
         @@PLOTLY_GRAPH_HERE@@
 
         <script>
             const searchData = @@SEARCH_DATA_HERE@@;
+            const allNames = Object.keys(searchData);
+            const searchBox = document.getElementById('searchBox');
+            const dropdown = document.getElementById('dropdown-list');
+            let activeIndex = -1;
 
-            const datalist = document.getElementById('galaxy-list');
-            for (let name in searchData) {
-                let option = document.createElement('option');
-                option.value = name;
-                datalist.appendChild(option);
+            // Compute exact data bounding box in Plotly 3D normalized coordinates
+            function getSceneScale(graph) {
+                const isLG = graph.layout.title.text.includes('LG Barycenter');
+                const frameKey = isLG ? 'lg' : 'h';
+
+                let minX = Infinity, maxX = -Infinity;
+                let minY = Infinity, maxY = -Infinity;
+                let minZ = Infinity, maxZ = -Infinity;
+
+                // Include all galaxy & reference points in active frame
+                for (let i = 0; i < allNames.length; i++) {
+                    const p = searchData[allNames[i]][frameKey];
+                    if (p.x < minX) minX = p.x; if (p.x > maxX) maxX = p.x;
+                    if (p.y < minY) minY = p.y; if (p.y > maxY) maxY = p.y;
+                    if (p.z < minZ) minZ = p.z; if (p.z > maxZ) maxZ = p.z;
+                }
+
+                // Also include translucent cluster spheres in the active frame
+                const numTraces = graph.data.length - 1;
+                const half = numTraces / 2;
+                const startIdx = isLG ? half : 0;
+                const endIdx = isLG ? numTraces : half;
+
+                for (let t = startIdx; t < endIdx; t++) {
+                    const tr = graph.data[t];
+                    if (tr.type === 'surface' && tr.visible !== false && Array.isArray(tr.x)) {
+                        for (let r = 0; r < tr.x.length; r++) {
+                            for (let c = 0; c < tr.x[r].length; c++) {
+                                const vx = tr.x[r][c], vy = tr.y[r][c], vz = tr.z[r][c];
+                                if (vx < minX) minX = vx; if (vx > maxX) maxX = vx;
+                                if (vy < minY) minY = vy; if (vy > maxY) maxY = vy;
+                                if (vz < minZ) minZ = vz; if (vz > maxZ) maxZ = vz;
+                            }
+                        }
+                    }
+                }
+
+                // Plotly normalizes scene coordinates by the largest axis span (aspectmode='data')
+                const spanX = maxX - minX;
+                const spanY = maxY - minY;
+                const spanZ = maxZ - minZ;
+                const maxSpan = Math.max(spanX, spanY, spanZ) || 30.0;
+
+                const midX = (minX + maxX) / 2.0;
+                const midY = (minY + maxY) / 2.0;
+                const midZ = (minZ + maxZ) / 2.0;
+
+                return { maxSpan, midX, midY, midZ };
             }
 
             function focusOnPoint(x, y, z, labelText = null, zoomIn = false) {
@@ -748,38 +859,116 @@ if __name__ == "__main__":
                 if (!graph || !graph.layout || !graph.layout.scene) return;
 
                 const highlightIdx = graph.data.length - 1;
-                const x_range = (graph.layout.scene.xaxis && graph.layout.scene.xaxis.range)
-                    ? graph.layout.scene.xaxis.range : [-15, 15];
-                const r_max = (x_range[1] - x_range[0]) / 2.0;
+                const { maxSpan, midX, midY, midZ } = getSceneScale(graph);
 
-                const cx = x / r_max;
-                const cy = y / r_max;
-                const cz = z / r_max;
+                // Exact normalized target center in Plotly 3D scene space
+                const cx = (x - midX) / maxSpan;
+                const cy = (y - midY) / maxSpan;
+                const cz = (z - midZ) / maxSpan;
 
                 const cam = graph.layout.scene.camera || {};
                 const oldCenter = cam.center || { x: 0, y: 0, z: 0 };
                 const oldEye = cam.eye || { x: 1.25, y: 1.25, z: 1.25 };
 
-                const dx = zoomIn ? 0.12 : (oldEye.x - oldCenter.x);
-                const dy = zoomIn ? 0.12 : (oldEye.y - oldCenter.y);
-                const dz = zoomIn ? 0.12 : (oldEye.z - oldCenter.z);
+                const dx = zoomIn ? 0.08 : (oldEye.x - oldCenter.x);
+                const dy = zoomIn ? 0.08 : (oldEye.y - oldCenter.y);
+                const dz = zoomIn ? 0.08 : (oldEye.z - oldCenter.z);
 
-                // 1. Move highlight ring via restyle (fast, never rebuilds WebGL scene)
+                // Update highlight ring first, THEN lock camera center after restyle finishes
                 Plotly.restyle(graph, {
                     x: [[x]],
                     y: [[y]],
                     z: [[z]],
                     text: [[labelText ? ('🎯 ' + labelText) : '']]
-                }, [highlightIdx]);
-
-                // 2. Shift camera pivot to clicked galaxy
-                Plotly.relayout(graph, {
-                    'scene.camera.center': { x: cx, y: cy, z: cz },
-                    'scene.camera.eye': { x: cx + dx, y: cy + dy, z: cz + dz }
+                }, [highlightIdx]).then(() => {
+                    Plotly.relayout(graph, {
+                        'scene.camera.center': { x: cx, y: cy, z: cz },
+                        'scene.camera.eye': { x: cx + dx, y: cy + dy, z: cz + dz }
+                    });
                 });
             }
 
-            // Wait until Plotly is fully initialized before binding events
+            function selectGalaxy(name) {
+                const graph = document.getElementById('plotly-graph');
+                if (!searchData[name]) {
+                    // Case-insensitive fallback lookup
+                    const lower = name.trim().toLowerCase();
+                    const found = allNames.find(n => n.toLowerCase() === lower);
+                    if (!found) {
+                        alert("Galaxy not found! Select a name from the dropdown list.");
+                        return;
+                    }
+                    name = found;
+                }
+                searchBox.value = name;
+                dropdown.style.display = 'none';
+                const isLG = graph.layout.title.text.includes('LG Barycenter');
+                const frame = isLG ? 'lg' : 'h';
+                const coords = searchData[name][frame];
+                focusOnPoint(coords.x, coords.y, coords.z, name, true);
+            }
+
+            function renderDropdown(query) {
+                const q = query.trim().toLowerCase();
+                const matches = q === ''
+                    ? allNames
+                    : allNames.filter(n => n.toLowerCase().includes(q));
+
+                dropdown.innerHTML = '';
+                activeIndex = -1;
+
+                if (matches.length === 0) {
+                    dropdown.innerHTML = '<div class="dropdown-count">No matching galaxies</div>';
+                    dropdown.style.display = 'block';
+                    return;
+                }
+
+                const header = document.createElement('div');
+                header.className = 'dropdown-count';
+                header.textContent = `Showing ${matches.length} of ${allNames.length} objects`;
+                dropdown.appendChild(header);
+
+                matches.forEach((name, idx) => {
+                    const div = document.createElement('div');
+                    div.className = 'dropdown-item';
+                    div.textContent = name;
+                    div.addEventListener('mousedown', (e) => {
+                        e.preventDefault();
+                        selectGalaxy(name);
+                    });
+                    dropdown.appendChild(div);
+                });
+                dropdown.style.display = 'block';
+            }
+
+            searchBox.addEventListener('focus', () => renderDropdown(searchBox.value));
+            searchBox.addEventListener('input', () => renderDropdown(searchBox.value));
+            searchBox.addEventListener('blur', () => {
+                setTimeout(() => { dropdown.style.display = 'none'; }, 150);
+            });
+
+            searchBox.addEventListener('keydown', (e) => {
+                const items = dropdown.querySelectorAll('.dropdown-item');
+                if (e.key === 'ArrowDown' && items.length > 0) {
+                    e.preventDefault();
+                    activeIndex = (activeIndex + 1) % items.length;
+                    items.forEach((el, i) => el.classList.toggle('active', i === activeIndex));
+                    items[activeIndex].scrollIntoView({ block: 'nearest' });
+                } else if (e.key === 'ArrowUp' && items.length > 0) {
+                    e.preventDefault();
+                    activeIndex = (activeIndex - 1 + items.length) % items.length;
+                    items.forEach((el, i) => el.classList.toggle('active', i === activeIndex));
+                    items[activeIndex].scrollIntoView({ block: 'nearest' });
+                } else if (e.key === 'Enter') {
+                    e.preventDefault();
+                    if (activeIndex >= 0 && items[activeIndex]) {
+                        selectGalaxy(items[activeIndex].textContent);
+                    } else {
+                        selectGalaxy(searchBox.value);
+                    }
+                }
+            });
+
             function initBindings() {
                 const graph = document.getElementById('plotly-graph');
                 if (!graph || typeof graph.on !== 'function') {
@@ -790,34 +979,27 @@ if __name__ == "__main__":
                 graph.on('plotly_click', function(data) {
                     if (!data || !data.points || data.points.length === 0) return;
                     const pt = data.points[0];
-                    // Ignore clicks on the highlight ring itself or lines/cones
                     if (!pt || pt.curveNumber === graph.data.length - 1) return;
                     if (typeof pt.x === 'number' && typeof pt.y === 'number' && typeof pt.z === 'number') {
                         const label = (typeof pt.text === 'string') ? pt.text : null;
-                        // Defer slightly so Plotly's internal mouseup finishes cleanly first
-                        setTimeout(() => focusOnPoint(pt.x, pt.y, pt.z, label, false), 10);
+                        if (label) searchBox.value = label;
+                        setTimeout(() => focusOnPoint(pt.x, pt.y, pt.z, label, false), 15);
                     }
                 });
 
                 document.getElementById('viewBtn').addEventListener('click', function() {
-                    const name = document.getElementById('searchBox').value;
-                    if (!searchData[name]) {
-                        alert("Galaxy not found! Please check the spelling or select from the dropdown.");
-                        return;
-                    }
-                    const isLG = graph.layout.title.text.includes('LG Barycenter');
-                    const frame = isLG ? 'lg' : 'h';
-                    const coords = searchData[name][frame];
-                    focusOnPoint(coords.x, coords.y, coords.z, name, true);
+                    selectGalaxy(searchBox.value);
                 });
 
                 document.getElementById('resetBtn').addEventListener('click', function() {
-                    document.getElementById('searchBox').value = '';
+                    searchBox.value = '';
+                    dropdown.style.display = 'none';
                     const highlightIdx = graph.data.length - 1;
-                    Plotly.restyle(graph, { x: [[]], y: [[]], z: [[]], text: [[]] }, [highlightIdx]);
-                    Plotly.relayout(graph, {
-                        'scene.camera.center': { x: 0, y: 0, z: 0 },
-                        'scene.camera.eye': { x: 1.25, y: 1.25, z: 1.25 }
+                    Plotly.restyle(graph, { x: [[]], y: [[]], z: [[]], text: [[]] }, [highlightIdx]).then(() => {
+                        Plotly.relayout(graph, {
+                            'scene.camera.center': { x: 0, y: 0, z: 0 },
+                            'scene.camera.eye': { x: 1.25, y: 1.25, z: 1.25 }
+                        });
                     });
                 });
             }
