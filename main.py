@@ -44,6 +44,7 @@ VH_AND = -300.0
 V_LSR = np.array([11.1, 12.2, 7.2])
 FIDUCIAL_F_M = 0.67
 FIDUCIAL_V0 = 255.2
+H0 = 67.4  # km/s/Mpc, used only for the Hubble-residual view (v_LG - H0 * r_LG)
 
 REFERENCE_STRUCTURES = [
     {
@@ -270,6 +271,8 @@ def process_data(filepath: str) -> tuple:
         np.std(mc_arrays["D_h"], axis=1),
     )
     df["Vlos_mean"] = df["Vlos"]
+    v_res_mc = mc_arrays["v_lg"] - H0 * mc_arrays["r_lg"]
+    df["v_res"], df["v_res_err"] = np.mean(v_res_mc, axis=1), np.std(v_res_mc, axis=1)
 
     refs_df = pd.DataFrame(REFERENCE_STRUCTURES)
     rx_h, ry_h, rz_h, rx_lg, ry_lg, rz_lg, rr_lg, rv_lg = transform_coordinates_single(
@@ -283,6 +286,7 @@ def process_data(filepath: str) -> tuple:
     refs_df["X_h"], refs_df["Y_h"], refs_df["Z_h"] = rx_h, ry_h, rz_h
     refs_df["X_lg"], refs_df["Y_lg"], refs_df["Z_lg"] = rx_lg, ry_lg, rz_lg
     refs_df["r_LG"], refs_df["v_LG"] = rr_lg, rv_lg
+    refs_df["v_res"] = rv_lg - H0 * rr_lg
 
     df = assign_cluster_label(df, refs_df)
     return df, refs_df
@@ -334,20 +338,30 @@ def build_3d_map(df: pd.DataFrame, refs_df: pd.DataFrame) -> go.Figure:
     ax_x, ax_y, ax_z = PLOT_AXES
 
     def add_frame_traces(frame_suffix, is_visible):
-        vel_col = "v_LG" if frame_suffix == "lg" else "Vlos_mean"
-        dist_col = "r_LG" if frame_suffix == "lg" else "D"
-        dist_err_col = "r_LG_err" if frame_suffix == "lg" else "D_err"
-        vel_err_col = "v_LG_err" if frame_suffix == "lg" else "Vlos_err"
-        # Colour range: data min/max rounded outwards to the nearest 50 km/s
-        vmin = float(np.floor(df[vel_col].min() / 50.0) * 50.0)
-        vmax = float(np.ceil(df[vel_col].max() / 50.0) * 50.0)
+        # "res" = LG-barycentre positions, coloured and arrowed by the Hubble residual
+        pos = "lg" if frame_suffix == "res" else frame_suffix
+        vel_col = {"h": "Vlos_mean", "lg": "v_LG", "res": "v_res"}[frame_suffix]
+        dist_col = "D" if frame_suffix == "h" else "r_LG"
+        dist_err_col = "D_err" if frame_suffix == "h" else "r_LG_err"
+        vel_err_col = {"h": "Vlos_err", "lg": "v_LG_err", "res": "v_res_err"}[
+            frame_suffix
+        ]
+        vel_label = {"h": "Helio", "lg": "LG", "res": "LG - Hubble flow"}[frame_suffix]
+        # Colour range, rounded outwards to the nearest 50 km/s: data min/max, except the
+        # residual view which uses the 1st-99th percentile so a few outliers don't set the scale
+        if frame_suffix == "res":
+            lo, hi = np.percentile(df[vel_col], [1, 99])
+        else:
+            lo, hi = df[vel_col].min(), df[vel_col].max()
+        vmin = float(np.floor(lo / 50.0) * 50.0)
+        vmax = float(np.ceil(hi / 50.0) * 50.0)
 
         # 1. Dwarf Galaxies
         fig.add_trace(
             go.Scatter3d(
-                x=df[f"{ax_x}_{frame_suffix}"],
-                y=df[f"{ax_y}_{frame_suffix}"],
-                z=df[f"{ax_z}_{frame_suffix}"],
+                x=df[f"{ax_x}_{pos}"],
+                y=df[f"{ax_y}_{pos}"],
+                z=df[f"{ax_z}_{pos}"],
                 mode="markers",
                 name=f"Galaxies ({len(df)})",
                 visible=is_visible,
@@ -358,7 +372,11 @@ def build_3d_map(df: pd.DataFrame, refs_df: pd.DataFrame) -> go.Figure:
                     cmin=vmin,  # bar starts at the lowest velocity in the data
                     cmax=vmax,  # white = 0 km/s, red = receding, blue = approaching
                     colorbar=dict(
-                        title=f"Vel ({frame_suffix}) km/s",
+                        title=(
+                            f"Vel ({frame_suffix}) km/s"
+                            if frame_suffix != "res"
+                            else f"v_LG - {H0:g}*r_LG (km/s)"
+                        ),
                         x=0.01,
                         y=0.45,
                         thickness=12,
@@ -385,7 +403,7 @@ def build_3d_map(df: pd.DataFrame, refs_df: pd.DataFrame) -> go.Figure:
                     "<b>%{text}</b><br>"
                     "Region: %{customdata[6]}<br><br>"
                     + f"Distance ({'Helio' if frame_suffix == 'h' else 'LG'}): %{{customdata[0]:.2f}} ± %{{customdata[1]:.2f}} Mpc%{{customdata[7]}}<br>"
-                    + f"Velocity ({'Helio' if frame_suffix == 'h' else 'LG'}): %{{customdata[2]:.2f}} ± %{{customdata[3]:.2f}} km/s%{{customdata[8]}}<br>"
+                    + f"Velocity ({vel_label}): %{{customdata[2]:.2f}} ± %{{customdata[3]:.2f}} km/s%{{customdata[8]}}<br>"
                     + "Coords (l, b): %{customdata[4]:.2f}°, %{customdata[5]:.2f}°<br>"
                     + "<i>Click point to center zoom here</i><extra></extra>"
                 ),
@@ -394,9 +412,9 @@ def build_3d_map(df: pd.DataFrame, refs_df: pd.DataFrame) -> go.Figure:
 
         # 2. Subtle Radial Velocity Arrows
         sub_arrow = df[df[dist_col] <= ARROW_MAX_DIST].copy()
-        px_arr = sub_arrow[f"{ax_x}_{frame_suffix}"].values
-        py_arr = sub_arrow[f"{ax_y}_{frame_suffix}"].values
-        pz_arr = sub_arrow[f"{ax_z}_{frame_suffix}"].values
+        px_arr = sub_arrow[f"{ax_x}_{pos}"].values
+        py_arr = sub_arrow[f"{ax_y}_{pos}"].values
+        pz_arr = sub_arrow[f"{ax_z}_{pos}"].values
         r_norm = np.sqrt(px_arr**2 + py_arr**2 + pz_arr**2)
         r_norm = np.where(r_norm == 0, 1e-6, r_norm)
 
@@ -471,12 +489,12 @@ def build_3d_map(df: pd.DataFrame, refs_df: pd.DataFrame) -> go.Figure:
 
         # 3. Reference Structures
         for _, row in refs_df.iterrows():
-            vel_col_ref = "v_LG" if frame_suffix == "lg" else "Vlos"
+            vel_col_ref = {"h": "Vlos", "lg": "v_LG", "res": "v_res"}[frame_suffix]
             fig.add_trace(
                 go.Scatter3d(
-                    x=[row[f"{ax_x}_{frame_suffix}"]],
-                    y=[row[f"{ax_y}_{frame_suffix}"]],
-                    z=[row[f"{ax_z}_{frame_suffix}"]],
+                    x=[row[f"{ax_x}_{pos}"]],
+                    y=[row[f"{ax_y}_{pos}"]],
+                    z=[row[f"{ax_z}_{pos}"]],
                     mode="markers+text",
                     name=row["name"],
                     text=[row["name"]],
@@ -502,9 +520,9 @@ def build_3d_map(df: pd.DataFrame, refs_df: pd.DataFrame) -> go.Figure:
         for _, row in halo_refs.iterrows():
             fig.add_trace(
                 make_sphere_mesh(
-                    cx=row[f"{ax_x}_{frame_suffix}"],
-                    cy=row[f"{ax_y}_{frame_suffix}"],
-                    cz=row[f"{ax_z}_{frame_suffix}"],
+                    cx=row[f"{ax_x}_{pos}"],
+                    cy=row[f"{ax_y}_{pos}"],
+                    cz=row[f"{ax_z}_{pos}"],
                     radius=row["halo_r"],
                     color=row["color"],
                     name=f"{row['name']} Zone ({row['halo_r']} Mpc)",
@@ -517,9 +535,9 @@ def build_3d_map(df: pd.DataFrame, refs_df: pd.DataFrame) -> go.Figure:
         m31_row = refs_df[refs_df["name"] == "M31 (Andromeda)"].iloc[0]
         fig.add_trace(
             go.Scatter3d(
-                x=[mw_row[f"{ax_x}_{frame_suffix}"], m31_row[f"{ax_x}_{frame_suffix}"]],
-                y=[mw_row[f"{ax_y}_{frame_suffix}"], m31_row[f"{ax_y}_{frame_suffix}"]],
-                z=[mw_row[f"{ax_z}_{frame_suffix}"], m31_row[f"{ax_z}_{frame_suffix}"]],
+                x=[mw_row[f"{ax_x}_{pos}"], m31_row[f"{ax_x}_{pos}"]],
+                y=[mw_row[f"{ax_y}_{pos}"], m31_row[f"{ax_y}_{pos}"]],
+                z=[mw_row[f"{ax_z}_{pos}"], m31_row[f"{ax_z}_{pos}"]],
                 mode="lines",
                 name="M31 Radial Track",
                 visible=is_visible,
@@ -530,6 +548,7 @@ def build_3d_map(df: pd.DataFrame, refs_df: pd.DataFrame) -> go.Figure:
 
     add_frame_traces("h", True)
     add_frame_traces("lg", False)
+    add_frame_traces("res", False)
 
     # Pre-allocated highlight marker trace (updated via Plotly.restyle without rebuilding WebGL)
     fig.add_trace(
@@ -589,14 +608,40 @@ def build_3d_map(df: pd.DataFrame, refs_df: pd.DataFrame) -> go.Figure:
         )
     ]
 
-    h_on, h_off = (
-        "<b><span style='color: #00ff00;'> Heliocentric </span></b>",
-        " Heliocentric ",
-    )
-    lg_on, lg_off = (
-        "<b><span style='color: #00ff00;'> Local Group Centric </span></b>",
-        " Local Group Centric ",
-    )
+    modes = [
+        ("Heliocentric", "Near-Field Cosmology (Heliocentric)"),
+        ("Local Group Centric", "Near-Field Cosmology (LG Barycenter)"),
+        ("Hubble Residual", "Near-Field Cosmology (LG Barycenter, Hubble residual)"),
+    ]
+
+    def button_label(name, on):
+        return (
+            f"<b><span style='color: #00ff00;'> {name} </span></b>"
+            if on
+            else f" {name} "
+        )
+
+    buttons = []
+    for k, (name, title_text) in enumerate(modes):
+        visible = [j == k for j in range(len(modes)) for _ in range(num_traces)] + [
+            True
+        ]
+        layout_update = {
+            "title": dict(
+                text=title_text, x=0.5, y=0.95, xanchor="center", yanchor="top"
+            )
+        }
+        for j, (other, _) in enumerate(modes):
+            layout_update[f"updatemenus[0].buttons[{j}].label"] = button_label(
+                other, j == k
+            )
+        buttons.append(
+            dict(
+                label=button_label(name, k == 0),
+                method="update",
+                args=[{"visible": visible}, layout_update],
+            )
+        )
 
     fig.update_layout(
         sliders=sliders,
@@ -623,52 +668,7 @@ def build_3d_map(df: pd.DataFrame, refs_df: pd.DataFrame) -> go.Figure:
                 bordercolor="#444",
                 borderwidth=1,
                 font=dict(color="white", size=12),
-                buttons=[
-                    dict(
-                        label=h_on,
-                        method="update",
-                        args=[
-                            {
-                                "visible": [True] * num_traces
-                                + [False] * num_traces
-                                + [True]
-                            },
-                            {
-                                "title": dict(
-                                    text="Near-Field Cosmology (Heliocentric)",
-                                    x=0.5,
-                                    y=0.95,
-                                    xanchor="center",
-                                    yanchor="top",
-                                ),
-                                "updatemenus[0].buttons[0].label": h_on,
-                                "updatemenus[0].buttons[1].label": lg_off,
-                            },
-                        ],
-                    ),
-                    dict(
-                        label=lg_off,
-                        method="update",
-                        args=[
-                            {
-                                "visible": [False] * num_traces
-                                + [True] * num_traces
-                                + [True]
-                            },
-                            {
-                                "title": dict(
-                                    text="Near-Field Cosmology (LG Barycenter)",
-                                    x=0.5,
-                                    y=0.95,
-                                    xanchor="center",
-                                    yanchor="top",
-                                ),
-                                "updatemenus[0].buttons[0].label": h_off,
-                                "updatemenus[0].buttons[1].label": lg_on,
-                            },
-                        ],
-                    ),
-                ],
+                buttons=buttons,
             )
         ],
         title=dict(
