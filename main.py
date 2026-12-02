@@ -1,6 +1,9 @@
 import os
 import json
-import webbrowser
+import http.server
+import socketserver
+import subprocess
+import threading
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
@@ -8,9 +11,18 @@ import plotly.graph_objects as go
 # ==========================================
 # CONFIGURATION & CONSTANTS
 # ==========================================
-INPUT_CSV = "Dwarf_15Mpc.csv" #Update according to your csv file
+INPUT_CSV = (
+    "/Users/mahathir/Research/Local Group/3D Map/Map_CF4_Dwarf_Combined_20Mpc.csv"
+)
 OUTPUT_HTML = "index.html"
+PORT = 8050
 N_MC = 200
+
+# Subtle Arrow & Cluster Halo Settings
+VEL_ARROW_SCALE = 0.0005  # Subtle: 500 km/s -> 0.25 Mpc arrow
+MAX_ARROW_LEN = 0.65  # Cap arrow length (Mpc) so high-v galaxies don't clutter
+CONE_SIZE = 0.045  # Small, clean arrowheads
+ARROW_MAX_DIST = 12.0  # Draw arrows within 12 Mpc
 
 # Math Constants
 D_AND = 0.783
@@ -21,13 +33,68 @@ FIDUCIAL_F_M = 0.67
 FIDUCIAL_V0 = 255.2
 
 REFERENCE_STRUCTURES = [
-    {"name": "Milky Way", "l": 0.0, "b": 0.0, "D": 1e-5, "Vlos": 0.0, "color": "cyan", "size": 15},
-    {"name": "M31 (Andromeda)", "l": L_AND, "b": B_AND, "D": D_AND, "Vlos": VH_AND, "color": "cyan", "size": 15},
-    {"name": "M81", "l": 142.09, "b": 40.90, "D": 3.6, "Vlos": -34.0, "color": "orange", "size": 12},
-    {"name": "IC342", "l": 138.17, "b": 10.58, "D": 3.3, "Vlos": 31.0, "color": "magenta", "size": 12},
-    {"name": "Centaurus A", "l": 309.52, "b": 19.42, "D": 3.8, "Vlos": 547.0, "color": "yellow", "size": 12},
-    {"name": "Virgo Cluster", "l": 284.0, "b": 74.0, "D": 16.5, "Vlos": 1000.0, "color": "red", "size": 25}
+    {
+        "name": "Milky Way",
+        "l": 0.0,
+        "b": 0.0,
+        "D": 1e-5,
+        "Vlos": 0.0,
+        "color": "cyan",
+        "size": 15,
+        "halo_r": 0.0,
+    },
+    {
+        "name": "M31 (Andromeda)",
+        "l": L_AND,
+        "b": B_AND,
+        "D": D_AND,
+        "Vlos": VH_AND,
+        "color": "cyan",
+        "size": 15,
+        "halo_r": 1.2,
+    },
+    {
+        "name": "M81",
+        "l": 142.09,
+        "b": 40.90,
+        "D": 3.6,
+        "Vlos": -34.0,
+        "color": "orange",
+        "size": 12,
+        "halo_r": 1.5,
+    },
+    {
+        "name": "IC342",
+        "l": 138.17,
+        "b": 10.58,
+        "D": 3.3,
+        "Vlos": 31.0,
+        "color": "magenta",
+        "size": 12,
+        "halo_r": 1.5,
+    },
+    {
+        "name": "Centaurus A",
+        "l": 309.52,
+        "b": 19.42,
+        "D": 3.8,
+        "Vlos": 547.0,
+        "color": "yellow",
+        "size": 12,
+        "halo_r": 1.6,
+    },
+    {
+        "name": "Virgo Cluster",
+        "l": 284.0,
+        "b": 74.0,
+        "D": 16.5,
+        "Vlos": 1000.0,
+        "color": "red",
+        "size": 25,
+        "halo_r": 6.5,
+    },
 ]
+
 
 # ==========================================
 # MATHEMATICAL KINEMATICS
@@ -35,11 +102,14 @@ REFERENCE_STRUCTURES = [
 def galactic_unit_vector(l_deg: float, b_deg: float) -> np.ndarray:
     """Converts galactic coordinates to a 3D Cartesian unit vector."""
     l_rad, b_rad = np.radians(l_deg), np.radians(b_deg)
-    return np.array([
-        np.cos(b_rad) * np.cos(l_rad),
-        np.cos(b_rad) * np.sin(l_rad),
-        np.sin(b_rad)
-    ])
+    return np.array(
+        [
+            np.cos(b_rad) * np.cos(l_rad),
+            np.cos(b_rad) * np.sin(l_rad),
+            np.sin(b_rad),
+        ]
+    )
+
 
 def compute_solar_apex(f_m: float, V0: float) -> np.ndarray:
     """Computes the solar velocity vector with respect to the LG barycenter."""
@@ -48,230 +118,562 @@ def compute_solar_apex(f_m: float, V0: float) -> np.ndarray:
     vA = VH_AND + np.dot(V0_vec + V_LSR, rA_hat)
     return V0_vec + V_LSR - (vA / (1 + f_m)) * rA_hat
 
+
 def distance_modulus_to_mpc(mu: np.ndarray) -> np.ndarray:
     """Converts distance modulus to Megaparsecs."""
     return (10.0 ** ((mu + 5.0) / 5.0)) / 1e6
 
+
 def transform_coordinates_single(l, b, D, Vh, f_m, V0):
     """Calculates both Heliocentric and LG Centric Cartesian coordinates."""
     l_rad, b_rad = np.radians(l), np.radians(b)
-    
+
     # 1. Heliocentric Cartesian
     x_helio = D * np.cos(b_rad) * np.cos(l_rad)
     y_helio = D * np.cos(b_rad) * np.sin(l_rad)
     z_helio = D * np.sin(b_rad)
     gal_pos = np.vstack([x_helio, y_helio, z_helio])
-    
+
     # 2. Local Group Barycenter Correction
     rA = galactic_unit_vector(L_AND, B_AND) * D_AND
     r_CM = (1.0 / (1 + f_m)) * rA
-    
+
     r_LG_vec = (gal_pos - r_CM[:, None]) if gal_pos.ndim > 1 else (gal_pos - r_CM)
     x_lg, y_lg, z_lg = r_LG_vec[0], r_LG_vec[1], r_LG_vec[2]
     r_LG = np.linalg.norm(r_LG_vec, axis=0)
-    
+
     # 3. Velocity Correction
     v_sun = compute_solar_apex(f_m, V0)
-    gal_unit = np.vstack([np.cos(b_rad)*np.cos(l_rad), np.cos(b_rad)*np.sin(l_rad), np.sin(b_rad)])
-    
-    delta_v = np.dot(v_sun, gal_unit) if gal_unit.ndim > 1 else np.dot(v_sun, gal_unit.flatten())
+    gal_unit = np.vstack(
+        [
+            np.cos(b_rad) * np.cos(l_rad),
+            np.cos(b_rad) * np.sin(l_rad),
+            np.sin(b_rad),
+        ]
+    )
+
+    delta_v = (
+        np.dot(v_sun, gal_unit)
+        if gal_unit.ndim > 1
+        else np.dot(v_sun, gal_unit.flatten())
+    )
     v_LG = Vh + delta_v
-    
+
     return x_helio, y_helio, z_helio, x_lg, y_lg, z_lg, r_LG, v_LG
+
 
 # ==========================================
 # DATA PROCESSING
 # ==========================================
+def assign_cluster_label(df: pd.DataFrame, refs_df: pd.DataFrame) -> pd.DataFrame:
+    """Assigns cluster/infall membership for hover info & group filtering."""
+    gal_coords = df[["X_lg", "Y_lg", "Z_lg"]].values
+    labels = ["Field"] * len(df)
+    best_dist = np.full(len(df), np.inf)
+
+    for _, ref in refs_df.iterrows():
+        if ref["halo_r"] <= 0:
+            continue
+        ref_pos = np.array([ref["X_lg"], ref["Y_lg"], ref["Z_lg"]])
+        dists = np.linalg.norm(gal_coords - ref_pos, axis=1)
+        for i in range(len(df)):
+            if dists[i] <= ref["halo_r"] and dists[i] < best_dist[i]:
+                labels[i] = f"{ref['name']} Zone"
+                best_dist[i] = dists[i]
+
+    df["Cluster"] = labels
+    return df
+
+
 def process_data(filepath: str) -> tuple:
-    """Loads CSV, applies Monte Carlo sampling, and transforms coordinates."""
+    """Loads CSV, fills missing uncertainties, applies Monte Carlo sampling, and transforms coordinates."""
     print(f"Running Monte Carlo sampling (N={N_MC}) on {filepath}...")
     try:
         df = pd.read_csv(filepath)
     except FileNotFoundError:
         print(f"Error: File {filepath} not found!")
         exit(1)
-        
-    num_objects = len(df)
-    mc_arrays = {k: np.zeros((num_objects, N_MC)) for k in 
-                 ['X_h', 'Y_h', 'Z_h', 'X_lg', 'Y_lg', 'Z_lg', 'r_lg', 'v_lg', 'D_h']}
-    
-    for i in range(N_MC):
-        d_sampled = distance_modulus_to_mpc(np.random.normal(df['D_mod'], df['D_mod_err']))
-        v_sampled = np.random.normal(df['Vlos'], df['Vlos_err'])
-        
-        xh, yh, zh, xlg, ylg, zlg, rlg, vlg = transform_coordinates_single(
-            df['l'].values, df['b'].values, d_sampled, v_sampled, FIDUCIAL_F_M, FIDUCIAL_V0
-        )
-        
-        mc_arrays['X_h'][:, i], mc_arrays['Y_h'][:, i], mc_arrays['Z_h'][:, i] = xh, yh, zh
-        mc_arrays['X_lg'][:, i], mc_arrays['Y_lg'][:, i], mc_arrays['Z_lg'][:, i] = xlg, ylg, zlg
-        mc_arrays['r_lg'][:, i], mc_arrays['v_lg'][:, i] = rlg, vlg
-        mc_arrays['D_h'][:, i] = d_sampled
 
-    # Assign means and standard deviations
-    for key in ['X_h', 'Y_h', 'Z_h', 'X_lg', 'Y_lg', 'Z_lg']:
+    df["Vlos_err"] = df["Vlos_err"].fillna(10.0)
+    df["D_mod_err"] = df["D_mod_err"].fillna(0.1)
+
+    num_objects = len(df)
+    mc_arrays = {
+        k: np.zeros((num_objects, N_MC))
+        for k in ["X_h", "Y_h", "Z_h", "X_lg", "Y_lg", "Z_lg", "r_lg", "v_lg", "D_h"]
+    }
+
+    for i in range(N_MC):
+        d_sampled = distance_modulus_to_mpc(
+            np.random.normal(df["D_mod"], df["D_mod_err"])
+        )
+        v_sampled = np.random.normal(df["Vlos"], df["Vlos_err"])
+
+        xh, yh, zh, xlg, ylg, zlg, rlg, vlg = transform_coordinates_single(
+            df["l"].values,
+            df["b"].values,
+            d_sampled,
+            v_sampled,
+            FIDUCIAL_F_M,
+            FIDUCIAL_V0,
+        )
+
+        mc_arrays["X_h"][:, i], mc_arrays["Y_h"][:, i], mc_arrays["Z_h"][:, i] = (
+            xh,
+            yh,
+            zh,
+        )
+        mc_arrays["X_lg"][:, i], mc_arrays["Y_lg"][:, i], mc_arrays["Z_lg"][:, i] = (
+            xlg,
+            ylg,
+            zlg,
+        )
+        mc_arrays["r_lg"][:, i], mc_arrays["v_lg"][:, i] = rlg, vlg
+        mc_arrays["D_h"][:, i] = d_sampled
+
+    for key in ["X_h", "Y_h", "Z_h", "X_lg", "Y_lg", "Z_lg"]:
         df[key] = np.mean(mc_arrays[key], axis=1)
-        
-    df['r_LG'], df['r_LG_err'] = np.mean(mc_arrays['r_lg'], axis=1), np.std(mc_arrays['r_lg'], axis=1)
-    df['v_LG'], df['v_LG_err'] = np.mean(mc_arrays['v_lg'], axis=1), np.std(mc_arrays['v_lg'], axis=1)
-    df['D'], df['D_err'] = np.mean(mc_arrays['D_h'], axis=1), np.std(mc_arrays['D_h'], axis=1)
-    df['Vlos_mean'] = df['Vlos'] 
-    
-    # Process References
+
+    df["r_LG"], df["r_LG_err"] = (
+        np.mean(mc_arrays["r_lg"], axis=1),
+        np.std(mc_arrays["r_lg"], axis=1),
+    )
+    df["v_LG"], df["v_LG_err"] = (
+        np.mean(mc_arrays["v_lg"], axis=1),
+        np.std(mc_arrays["v_lg"], axis=1),
+    )
+    df["D"], df["D_err"] = (
+        np.mean(mc_arrays["D_h"], axis=1),
+        np.std(mc_arrays["D_h"], axis=1),
+    )
+    df["Vlos_mean"] = df["Vlos"]
+
     refs_df = pd.DataFrame(REFERENCE_STRUCTURES)
     rx_h, ry_h, rz_h, rx_lg, ry_lg, rz_lg, rr_lg, rv_lg = transform_coordinates_single(
-        refs_df['l'].values, refs_df['b'].values, refs_df['D'].values, refs_df['Vlos'].values, FIDUCIAL_F_M, FIDUCIAL_V0
+        refs_df["l"].values,
+        refs_df["b"].values,
+        refs_df["D"].values,
+        refs_df["Vlos"].values,
+        FIDUCIAL_F_M,
+        FIDUCIAL_V0,
     )
-    refs_df['X_h'], refs_df['Y_h'], refs_df['Z_h'] = rx_h, ry_h, rz_h
-    refs_df['X_lg'], refs_df['Y_lg'], refs_df['Z_lg'] = rx_lg, ry_lg, rz_lg
-    refs_df['r_LG'], refs_df['v_LG'] = rr_lg, rv_lg
-    
+    refs_df["X_h"], refs_df["Y_h"], refs_df["Z_h"] = rx_h, ry_h, rz_h
+    refs_df["X_lg"], refs_df["Y_lg"], refs_df["Z_lg"] = rx_lg, ry_lg, rz_lg
+    refs_df["r_LG"], refs_df["v_LG"] = rr_lg, rv_lg
+
+    df = assign_cluster_label(df, refs_df)
     return df, refs_df
+
 
 # ==========================================
 # VISUALIZATION GENERATION
 # ==========================================
+def make_sphere_mesh(cx, cy, cz, radius, color, name, visible):
+    """Creates a subtle translucent 3D sphere showing a cluster/infall zone."""
+    u = np.linspace(0, 2 * np.pi, 24)
+    v = np.linspace(0, np.pi, 16)
+    x = cx + radius * np.outer(np.cos(u), np.sin(v))
+    y = cy + radius * np.outer(np.sin(u), np.sin(v))
+    z = cz + radius * np.outer(np.ones(np.size(u)), np.cos(v))
+    return go.Surface(
+        x=x,
+        y=y,
+        z=z,
+        name=name,
+        showscale=False,
+        opacity=0.10,
+        colorscale=[[0, color], [1, color]],
+        visible=visible,
+        showlegend=True,
+        hoverinfo="skip",
+    )
+
+
 def build_3d_map(df: pd.DataFrame, refs_df: pd.DataFrame) -> go.Figure:
     """Builds the interactive 3D Plotly Figure."""
     print("Building interactive 3D UI...")
     fig = go.Figure()
 
     def add_frame_traces(frame_suffix, is_visible):
-        vel_col = 'v_LG' if frame_suffix == 'lg' else 'Vlos_mean'
-        
+        vel_col = "v_LG" if frame_suffix == "lg" else "Vlos_mean"
+        dist_col = "r_LG" if frame_suffix == "lg" else "D"
+        dist_err_col = "r_LG_err" if frame_suffix == "lg" else "D_err"
+        vel_err_col = "v_LG_err" if frame_suffix == "lg" else "Vlos_err"
+
         # 1. Dwarf Galaxies
-        fig.add_trace(go.Scatter3d(
-            x=df[f'Z_{frame_suffix}'], y=df[f'Y_{frame_suffix}'], z=df[f'X_{frame_suffix}'], 
-            mode='markers', name='Dwarf Galaxies', visible=is_visible,
-            marker=dict(
-                size=4, color=df[vel_col], colorscale='RdBu_r', 
-                colorbar=dict(title=f"Vel ({frame_suffix}) km/s", x=0.01, y=0.45, thickness=12, len=0.7), 
-                opacity=0.8
-            ),
-            text=df['name'],
-            customdata=np.stack((
-                df['D' if frame_suffix=="h" else 'r_LG'], df['D_err' if frame_suffix=="h" else 'r_LG_err'],
-                df[vel_col], df['Vlos_err' if frame_suffix=="h" else 'v_LG_err'],
-                df['l'], df['b']
-            ), axis=-1),
-            hovertemplate=(
-                "<b>%{text}</b><br><br>" +
-                f"Distance ({'Helio' if frame_suffix=='h' else 'LG'}): %{{customdata[0]:.2f}} ± %{{customdata[1]:.2f}} Mpc<br>" +
-                f"Velocity ({'Helio' if frame_suffix=='h' else 'LG'}): %{{customdata[2]:.2f}} ± %{{customdata[3]:.2f}} km/s<br>" +
-                "Coords (l, b): %{customdata[4]:.2f}°, %{customdata[5]:.2f}°<br><extra></extra>"
+        fig.add_trace(
+            go.Scatter3d(
+                x=df[f"Z_{frame_suffix}"],
+                y=df[f"Y_{frame_suffix}"],
+                z=df[f"X_{frame_suffix}"],
+                mode="markers",
+                name=f"Galaxies ({len(df)})",
+                visible=is_visible,
+                marker=dict(
+                    size=4,
+                    color=df[vel_col],
+                    colorscale="RdBu_r",
+                    colorbar=dict(
+                        title=f"Vel ({frame_suffix}) km/s",
+                        x=0.01,
+                        y=0.45,
+                        thickness=12,
+                        len=0.7,
+                    ),
+                    opacity=0.85,
+                ),
+                text=df["name"],
+                customdata=np.stack(
+                    (
+                        df[dist_col],
+                        df[dist_err_col],
+                        df[vel_col],
+                        df[vel_err_col],
+                        df["l"],
+                        df["b"],
+                        df["Cluster"],
+                    ),
+                    axis=-1,
+                ),
+                hovertemplate=(
+                    "<b>%{text}</b><br>"
+                    "Region: %{customdata[6]}<br><br>"
+                    + f"Distance ({'Helio' if frame_suffix == 'h' else 'LG'}): %{{customdata[0]:.2f}} ± %{{customdata[1]:.2f}} Mpc<br>"
+                    + f"Velocity ({'Helio' if frame_suffix == 'h' else 'LG'}): %{{customdata[2]:.2f}} ± %{{customdata[3]:.2f}} km/s<br>"
+                    + "Coords (l, b): %{customdata[4]:.2f}°, %{customdata[5]:.2f}°<br>"
+                    + "<i>Click point to center zoom here</i><extra></extra>"
+                ),
             )
-        ))
-        
-        # 2. Reference Structures
+        )
+
+        # 2. Subtle Radial Velocity Arrows
+        sub_arrow = df[df[dist_col] <= ARROW_MAX_DIST].copy()
+        px_arr = sub_arrow[f"Z_{frame_suffix}"].values
+        py_arr = sub_arrow[f"Y_{frame_suffix}"].values
+        pz_arr = sub_arrow[f"X_{frame_suffix}"].values
+        r_norm = np.sqrt(px_arr**2 + py_arr**2 + pz_arr**2)
+        r_norm = np.where(r_norm == 0, 1e-6, r_norm)
+
+        v_vals = sub_arrow[vel_col].values
+        arrow_len = np.clip(v_vals * VEL_ARROW_SCALE, -MAX_ARROW_LEN, MAX_ARROW_LEN)
+
+        ux = (px_arr / r_norm) * arrow_len
+        uy = (py_arr / r_norm) * arrow_len
+        uz = (pz_arr / r_norm) * arrow_len
+
+        infall_mask = v_vals < 0
+        for label, mask, col in [
+            ("Velocity Arrows (+ Outflow)", ~infall_mask, "rgba(255, 110, 110, 0.55)"),
+            ("Velocity Arrows (- Infall)", infall_mask, "rgba(100, 180, 255, 0.80)"),
+        ]:
+            lx, ly, lz = [], [], []
+            for x0, y0, z0, dx, dy, dz in zip(
+                px_arr[mask], py_arr[mask], pz_arr[mask], ux[mask], uy[mask], uz[mask]
+            ):
+                lx.extend([x0, x0 + dx, None])
+                ly.extend([y0, y0 + dy, None])
+                lz.extend([z0, z0 + dz, None])
+
+            fig.add_trace(
+                go.Scatter3d(
+                    x=lx,
+                    y=ly,
+                    z=lz,
+                    mode="lines",
+                    name=label,
+                    legendgroup=label,
+                    visible=is_visible,
+                    line=dict(color=col, width=1.6),
+                    hoverinfo="skip",
+                )
+            )
+
+            if np.any(mask):
+                fig.add_trace(
+                    go.Cone(
+                        x=px_arr[mask] + ux[mask],
+                        y=py_arr[mask] + uy[mask],
+                        z=pz_arr[mask] + uz[mask],
+                        u=ux[mask],
+                        v=uy[mask],
+                        w=uz[mask],
+                        sizemode="absolute",
+                        sizeref=CONE_SIZE,
+                        anchor="tip",
+                        showscale=False,
+                        colorscale=[[0, col], [1, col]],
+                        name=label,
+                        legendgroup=label,
+                        showlegend=False,
+                        visible=is_visible,
+                        hoverinfo="skip",
+                    )
+                )
+            else:
+                fig.add_trace(
+                    go.Scatter3d(
+                        x=[],
+                        y=[],
+                        z=[],
+                        mode="markers",
+                        name=label,
+                        legendgroup=label,
+                        showlegend=False,
+                        visible=False,
+                    )
+                )
+
+        # 3. Reference Structures
         for _, row in refs_df.iterrows():
-            vel_col_ref = 'v_LG' if frame_suffix == 'lg' else 'Vlos'
-            fig.add_trace(go.Scatter3d(
-                x=[row[f'Z_{frame_suffix}']], y=[row[f'Y_{frame_suffix}']], z=[row[f'X_{frame_suffix}']],
-                mode='markers+text', name=row["name"], text=[row["name"]], textposition="top center", visible=is_visible,
-                marker=dict(size=row["size"], color=row["color"], line=dict(color='white', width=1)),
-                hovertemplate=f"<b>{row['name']}</b><br><br>Dist: {row['D' if frame_suffix=='h' else 'r_LG']:.2f} Mpc<br>Vel: {row[vel_col_ref]:.2f} km/s<br><extra></extra>"
-            ))
+            vel_col_ref = "v_LG" if frame_suffix == "lg" else "Vlos"
+            fig.add_trace(
+                go.Scatter3d(
+                    x=[row[f"Z_{frame_suffix}"]],
+                    y=[row[f"Y_{frame_suffix}"]],
+                    z=[row[f"X_{frame_suffix}"]],
+                    mode="markers+text",
+                    name=row["name"],
+                    text=[row["name"]],
+                    textposition="top center",
+                    visible=is_visible,
+                    marker=dict(
+                        size=row["size"],
+                        color=row["color"],
+                        symbol="circle",
+                        line=dict(color="white", width=1),
+                    ),
+                    hovertemplate=(
+                        f"<b>{row['name']}</b><br><br>"
+                        f"Dist: {row[dist_col]:.2f} Mpc<br>"
+                        f"Vel: {row[vel_col_ref]:.2f} km/s<br>"
+                        "<i>Click point to center zoom here</i><extra></extra>"
+                    ),
+                )
+            )
 
-        # 3. M31 Leapfrog Infall Track
-        mw_row = refs_df[refs_df['name'] == 'Milky Way'].iloc[0]
-        m31_row = refs_df[refs_df['name'] == 'M31 (Andromeda)'].iloc[0]
-        fig.add_trace(go.Scatter3d(
-            x=[mw_row[f'Z_{frame_suffix}'], m31_row[f'Z_{frame_suffix}']],
-            y=[mw_row[f'Y_{frame_suffix}'], m31_row[f'Y_{frame_suffix}']],
-            z=[mw_row[f'X_{frame_suffix}'], m31_row[f'X_{frame_suffix}']],
-            mode='lines', name='M31 Radial Track', visible=is_visible,
-            line=dict(color='#00ffff', width=3, dash='dot'), hoverinfo='skip'
-        ))
+        # 4. Translucent Cluster / Virgo Infall Zone Halos
+        halo_refs = refs_df[refs_df["halo_r"] > 0]
+        for _, row in halo_refs.iterrows():
+            fig.add_trace(
+                make_sphere_mesh(
+                    cx=row[f"Z_{frame_suffix}"],
+                    cy=row[f"Y_{frame_suffix}"],
+                    cz=row[f"X_{frame_suffix}"],
+                    radius=row["halo_r"],
+                    color=row["color"],
+                    name=f"{row['name']} Zone ({row['halo_r']} Mpc)",
+                    visible=is_visible,
+                )
+            )
 
-    add_frame_traces('h', True)   
-    add_frame_traces('lg', False) 
+        # 5. M31 Radial Track
+        mw_row = refs_df[refs_df["name"] == "Milky Way"].iloc[0]
+        m31_row = refs_df[refs_df["name"] == "M31 (Andromeda)"].iloc[0]
+        fig.add_trace(
+            go.Scatter3d(
+                x=[mw_row[f"Z_{frame_suffix}"], m31_row[f"Z_{frame_suffix}"]],
+                y=[mw_row[f"Y_{frame_suffix}"], m31_row[f"Y_{frame_suffix}"]],
+                z=[mw_row[f"X_{frame_suffix}"], m31_row[f"X_{frame_suffix}"]],
+                mode="lines",
+                name="M31 Radial Track",
+                visible=is_visible,
+                line=dict(color="#00ffff", width=3, dash="dot"),
+                hoverinfo="skip",
+            )
+        )
 
-    # UI Elements Setup
-    num_traces = 2 + len(REFERENCE_STRUCTURES) # Dwarfs + M31 Track + References
-    
-    # Slider
-    steps = [dict(
-        method="relayout", label=f"{d} Mpc",
-        args=[{"scene.xaxis.range": [-d, d], "scene.yaxis.range": [-d, d], "scene.zaxis.range": [-d, d]}]
-    ) for d in [3, 5, 10, 15]]
+    add_frame_traces("h", True)
+    add_frame_traces("lg", False)
 
-    sliders = [dict(
-        active=3, currentvalue={"prefix": "Radius: ", "font": {"color": "white"}},
-        pad={"t": 0, "b": 10}, x=0.99, y=0.05, xanchor="right", yanchor="bottom", len=0.175,
-        font=dict(color="white"), bgcolor="rgba(255, 255, 255, 0.1)", 
-        activebgcolor="#00ffff", bordercolor="rgba(0, 0, 0, 0)", steps=steps
-    )]
+    # Pre-allocated highlight marker trace (updated via Plotly.restyle without rebuilding WebGL!)
+    fig.add_trace(
+        go.Scatter3d(
+            x=[],
+            y=[],
+            z=[],
+            mode="markers+text",
+            text=[],
+            textposition="top center",
+            textfont=dict(color="#00ffff", size=14),
+            marker=dict(
+                size=14,
+                color="rgba(0,0,0,0)",
+                line=dict(color="#00ffff", width=3),
+            ),
+            name="Selected Target",
+            showlegend=False,
+            hoverinfo="skip",
+            visible=True,
+        )
+    )
 
-    # Dynamic Buttons
-    h_on, h_off = "<b><span style='color: #00ff00;'> Heliocentric </span></b>", " Heliocentric "
-    lg_on, lg_off = "<b><span style='color: #00ff00;'> Local Group Centric </span></b>", " Local Group Centric "
+    num_halos = int((refs_df["halo_r"] > 0).sum())
+    num_traces = 1 + 4 + len(REFERENCE_STRUCTURES) + num_halos + 1
+
+    steps = [
+        dict(
+            method="relayout",
+            label=f"{d} Mpc",
+            args=[
+                {
+                    "scene.xaxis.range": [-d, d],
+                    "scene.yaxis.range": [-d, d],
+                    "scene.zaxis.range": [-d, d],
+                }
+            ],
+        )
+        for d in [3, 5, 10, 15, 20]
+    ]
+
+    sliders = [
+        dict(
+            active=3,
+            currentvalue={"prefix": "Radius: ", "font": {"color": "white"}},
+            pad={"t": 0, "b": 10},
+            x=0.99,
+            y=0.05,
+            xanchor="right",
+            yanchor="bottom",
+            len=0.175,
+            font=dict(color="white"),
+            bgcolor="rgba(255, 255, 255, 0.1)",
+            activebgcolor="#00ffff",
+            bordercolor="rgba(0, 0, 0, 0)",
+            steps=steps,
+        )
+    ]
+
+    h_on, h_off = (
+        "<b><span style='color: #00ff00;'> Heliocentric </span></b>",
+        " Heliocentric ",
+    )
+    lg_on, lg_off = (
+        "<b><span style='color: #00ff00;'> Local Group Centric </span></b>",
+        " Local Group Centric ",
+    )
 
     fig.update_layout(
-        uirevision='constant',
         sliders=sliders,
-        legend=dict(yanchor="top", y=0.85, xanchor="right", x=0.99, bgcolor="rgba(20, 20, 20, 0.7)", bordercolor="#444", borderwidth=1, font=dict(size=12)),
-        updatemenus=[dict(
-            type="buttons", direction="right", x=0.0, y=1.0, xanchor="left", yanchor="top",
-            showactive=False, bgcolor="#222222", bordercolor="#444", borderwidth=1, font=dict(color="white", size=12),
-            buttons=list([
-                dict(
-                    label=h_on, method="update", 
-                    args=[{"visible": [True]*num_traces + [False]*num_traces}, 
-                          {"title": dict(text="Near-Field Cosmology (Heliocentric)", x=0.5, y=0.95, xanchor="center", yanchor="top"),
-                           "updatemenus[0].buttons[0].label": h_on, "updatemenus[0].buttons[1].label": lg_off}]
-                ),
-                dict(
-                    label=lg_off, method="update", 
-                    args=[{"visible": [False]*num_traces + [True]*num_traces}, 
-                          {"title": dict(text="Near-Field Cosmology (LG Barycenter)", x=0.5, y=0.95, xanchor="center", yanchor="top"),
-                           "updatemenus[0].buttons[0].label": h_off, "updatemenus[0].buttons[1].label": lg_on}]
-                ),
-            ]),
-        )],
-        title=dict(text="Near-Field Cosmology (Heliocentric)", x=0.5, y=0.95, xanchor="center", yanchor="top"),
-        paper_bgcolor='black', plot_bgcolor='black', font=dict(color='white'),
-        scene=dict(
-            dragmode='turntable',
-            xaxis_title='Z (Mpc)', yaxis_title='Y (Mpc)', zaxis_title='X (Mpc)',
-            xaxis=dict(range=[-15, 15], gridcolor='#333', backgroundcolor='black'),
-            yaxis=dict(range=[-15, 15], gridcolor='#333', backgroundcolor='black'),
-            zaxis=dict(range=[-15, 15], gridcolor='#333', backgroundcolor='black'),
-            aspectmode='data'
-            
+        legend=dict(
+            yanchor="top",
+            y=0.88,
+            xanchor="right",
+            x=0.99,
+            bgcolor="rgba(20, 20, 20, 0.7)",
+            bordercolor="#444",
+            borderwidth=1,
+            font=dict(size=11),
         ),
-        margin=dict(l=0, r=0, b=0, t=0) 
+        updatemenus=[
+            dict(
+                type="buttons",
+                direction="right",
+                x=0.0,
+                y=1.0,
+                xanchor="left",
+                yanchor="top",
+                showactive=False,
+                bgcolor="#222222",
+                bordercolor="#444",
+                borderwidth=1,
+                font=dict(color="white", size=12),
+                buttons=[
+                    dict(
+                        label=h_on,
+                        method="update",
+                        args=[
+                            {
+                                "visible": [True] * num_traces
+                                + [False] * num_traces
+                                + [True]
+                            },
+                            {
+                                "title": dict(
+                                    text="Near-Field Cosmology (Heliocentric)",
+                                    x=0.5,
+                                    y=0.95,
+                                    xanchor="center",
+                                    yanchor="top",
+                                ),
+                                "updatemenus[0].buttons[0].label": h_on,
+                                "updatemenus[0].buttons[1].label": lg_off,
+                            },
+                        ],
+                    ),
+                    dict(
+                        label=lg_off,
+                        method="update",
+                        args=[
+                            {
+                                "visible": [False] * num_traces
+                                + [True] * num_traces
+                                + [True]
+                            },
+                            {
+                                "title": dict(
+                                    text="Near-Field Cosmology (LG Barycenter)",
+                                    x=0.5,
+                                    y=0.95,
+                                    xanchor="center",
+                                    yanchor="top",
+                                ),
+                                "updatemenus[0].buttons[0].label": h_off,
+                                "updatemenus[0].buttons[1].label": lg_on,
+                            },
+                        ],
+                    ),
+                ],
+            )
+        ],
+        title=dict(
+            text="Near-Field Cosmology (Heliocentric)",
+            x=0.5,
+            y=0.95,
+            xanchor="center",
+            yanchor="top",
+        ),
+        paper_bgcolor="black",
+        plot_bgcolor="black",
+        font=dict(color="white"),
+        scene=dict(
+            dragmode="turntable",
+            xaxis_title="Z (Mpc)",
+            yaxis_title="Y (Mpc)",
+            zaxis_title="X (Mpc)",
+            xaxis=dict(range=[-15, 15], gridcolor="#333", backgroundcolor="black"),
+            yaxis=dict(range=[-15, 15], gridcolor="#333", backgroundcolor="black"),
+            zaxis=dict(range=[-15, 15], gridcolor="#333", backgroundcolor="black"),
+            aspectmode="data",
+        ),
+        margin=dict(l=0, r=0, b=0, t=0),
     )
     return fig
 
+
 # ==========================================
-# MAIN EXECUTION WITH UI WRAPPER
+# MAIN EXECUTION WITH LOCAL HTTP SERVER
 # ==========================================
 if __name__ == "__main__":
-    # 1. Process the datasets
     df_main, refs_main = process_data(INPUT_CSV)
-    
-    # 2. Build the visual model
     figure = build_3d_map(df_main, refs_main)
 
-    # 3. Create a JSON Dictionary of Galaxy Coordinates for the Search function
     search_dict = {}
-    for idx, row in df_main.iterrows():
-        # Plotly mapping logic used in the script maps: xaxis=Z, yaxis=Y, zaxis=X
-        search_dict[row['name']] = {
-            'h': {'x': row['Z_h'], 'y': row['Y_h'], 'z': row['X_h']},
-            'lg': {'x': row['Z_lg'], 'y': row['Y_lg'], 'z': row['X_lg']}
+    for _, row in df_main.iterrows():
+        search_dict[row["name"]] = {
+            "h": {"x": row["Z_h"], "y": row["Y_h"], "z": row["X_h"]},
+            "lg": {"x": row["Z_lg"], "y": row["Y_lg"], "z": row["X_lg"]},
         }
-    for idx, row in refs_main.iterrows():
-        search_dict[row['name']] = {
-            'h': {'x': row['Z_h'], 'y': row['Y_h'], 'z': row['X_h']},
-            'lg': {'x': row['Z_lg'], 'y': row['Y_lg'], 'z': row['X_lg']}
+    for _, row in refs_main.iterrows():
+        search_dict[row["name"]] = {
+            "h": {"x": row["Z_h"], "y": row["Y_h"], "z": row["X_h"]},
+            "lg": {"x": row["Z_lg"], "y": row["Y_lg"], "z": row["X_lg"]},
         }
     search_json = json.dumps(search_dict)
 
-    # 4. Extract the Plotly HTML snippet
-    plotly_html = figure.to_html(full_html=False, include_plotlyjs='cdn', div_id='plotly-graph')
+    plotly_html = figure.to_html(
+        full_html=False, include_plotlyjs="cdn", div_id="plotly-graph"
+    )
 
-    # 5. Build Custom HTML Wrapper with Search UI overlay (Using safe placeholders)
     html_template = """
     <!DOCTYPE html>
     <html>
@@ -280,29 +682,41 @@ if __name__ == "__main__":
         <title>Near-Field Cosmology</title>
         <style>
             body { margin: 0; padding: 0; background-color: black; color: white; font-family: Arial, sans-serif; overflow: hidden; width: 100vw; height: 100vh; }
-            
-            /* FORCE PLOTLY FULL SCREEN */
             #plotly-graph { width: 100vw !important; height: 100vh !important; }
-            
             #search-container {
                 position: absolute;
-                top: 50px;  /* Drops it right below the Plotly buttons */
-                left: 10px; /* Aligns it to the left edge */
+                top: 50px;
+                left: 10px;
                 z-index: 1000;
                 background: rgba(30, 30, 30, 0.85);
                 padding: 10px;
                 border-radius: 8px;
                 border: 1px solid #444;
                 box-shadow: 0 4px 6px rgba(0,0,0,0.5);
-                display: flex; 
+                display: flex;
                 align-items: center;
+                gap: 5px;
             }
-            #searchBox { padding: 6px; width: 200px; background: #222; color: white; border: 1px solid #777; border-radius: 4px; }
-            #viewBtn, #resetBtn { padding: 6px 12px; border: none; cursor: pointer; font-weight: bold; border-radius: 4px; margin-left: 5px; transition: 0.2s;}
+            #searchBox { padding: 6px; width: 190px; background: #222; color: white; border: 1px solid #777; border-radius: 4px; }
+            #viewBtn, #resetBtn { padding: 6px 10px; border: none; cursor: pointer; font-weight: bold; border-radius: 4px; transition: 0.2s; }
             #viewBtn { background: #00ffff; color: black; }
             #viewBtn:hover { background: #00cccc; }
             #resetBtn { background: #444; color: white; }
             #resetBtn:hover { background: #666; }
+            #nav-hint {
+                position: absolute;
+                bottom: 12px;
+                left: 50%;
+                transform: translateX(-50%);
+                z-index: 1000;
+                background: rgba(20, 20, 20, 0.75);
+                border: 1px solid #333;
+                padding: 5px 12px;
+                border-radius: 6px;
+                font-size: 11px;
+                color: #bbb;
+                pointer-events: none;
+            }
         </style>
     </head>
     <body>
@@ -312,12 +726,16 @@ if __name__ == "__main__":
             <button id="viewBtn">View</button>
             <button id="resetBtn">Reset View</button>
         </div>
-        
+
+        <div id="nav-hint">
+            Left-drag: Rotate &nbsp;|&nbsp; Right-drag / Shift+drag: Pan freely &nbsp;|&nbsp; Click any galaxy: Set zoom target &nbsp;|&nbsp; Scroll: Zoom into target
+        </div>
+
         @@PLOTLY_GRAPH_HERE@@
 
         <script>
             const searchData = @@SEARCH_DATA_HERE@@;
-            
+
             const datalist = document.getElementById('galaxy-list');
             for (let name in searchData) {
                 let option = document.createElement('option');
@@ -325,96 +743,117 @@ if __name__ == "__main__":
                 datalist.appendChild(option);
             }
 
-            let highlightTraceIndex = -1;
+            function focusOnPoint(x, y, z, labelText = null, zoomIn = false) {
+                const graph = document.getElementById('plotly-graph');
+                if (!graph || !graph.layout || !graph.layout.scene) return;
 
-            document.getElementById('viewBtn').addEventListener('click', function() {
-                const name = document.getElementById('searchBox').value;
-                if (!searchData[name]) {
-                    alert("Galaxy not found! Please check the spelling or select from the dropdown.");
+                const highlightIdx = graph.data.length - 1;
+                const x_range = (graph.layout.scene.xaxis && graph.layout.scene.xaxis.range)
+                    ? graph.layout.scene.xaxis.range : [-15, 15];
+                const r_max = (x_range[1] - x_range[0]) / 2.0;
+
+                const cx = x / r_max;
+                const cy = y / r_max;
+                const cz = z / r_max;
+
+                const cam = graph.layout.scene.camera || {};
+                const oldCenter = cam.center || { x: 0, y: 0, z: 0 };
+                const oldEye = cam.eye || { x: 1.25, y: 1.25, z: 1.25 };
+
+                const dx = zoomIn ? 0.12 : (oldEye.x - oldCenter.x);
+                const dy = zoomIn ? 0.12 : (oldEye.y - oldCenter.y);
+                const dz = zoomIn ? 0.12 : (oldEye.z - oldCenter.z);
+
+                // 1. Move highlight ring via restyle (fast, never rebuilds WebGL scene)
+                Plotly.restyle(graph, {
+                    x: [[x]],
+                    y: [[y]],
+                    z: [[z]],
+                    text: [[labelText ? ('🎯 ' + labelText) : '']]
+                }, [highlightIdx]);
+
+                // 2. Shift camera pivot to clicked galaxy
+                Plotly.relayout(graph, {
+                    'scene.camera.center': { x: cx, y: cy, z: cz },
+                    'scene.camera.eye': { x: cx + dx, y: cy + dy, z: cz + dz }
+                });
+            }
+
+            // Wait until Plotly is fully initialized before binding events
+            function initBindings() {
+                const graph = document.getElementById('plotly-graph');
+                if (!graph || typeof graph.on !== 'function') {
+                    setTimeout(initBindings, 100);
                     return;
                 }
 
-                const graph = document.getElementById('plotly-graph');
-                const isLG = graph.layout.title.text.includes('LG Barycenter');
-                const frame = isLG ? 'lg' : 'h';
-                const coords = searchData[name][frame];
-
-                // 1. Calculate the normalization factor for the camera
-                const x_range = (graph.layout.scene && graph.layout.scene.xaxis && graph.layout.scene.xaxis.range) ? graph.layout.scene.xaxis.range : [-15, 15];
-                const r_max = (x_range[1] - x_range[0]) / 2.0;
-                
-                const cx = coords.x / r_max;
-                const cy = coords.y / r_max;
-                const cz = coords.z / r_max;
-
-                // 2. Point camera center AT the galaxy, and put the 'eye' close to it
-                const zoomOffset = 0.08; 
-                const update = {
-                    'scene.camera.center': { x: cx, y: cy, z: cz },
-                    'scene.camera.eye': { x: cx + zoomOffset, y: cy + zoomOffset, z: cz + zoomOffset }
-                };
-                Plotly.relayout('plotly-graph', update);
-
-                // 3. Highlight Target
-                const trace = {
-                    x: [coords.x], y: [coords.y], z: [coords.z],
-                    mode: 'markers+text',
-                    text: ['🎯 ' + name],
-                    textposition: 'top center',
-                    textfont: {color: '#00ffff', size: 15, weight: 'bold'},
-                    marker: {size: 15, color: 'rgba(0,0,0,0)', line: {color: '#00ffff', width: 3}},
-                    name: 'Highlight',
-                    showlegend: false,
-                    hoverinfo: 'skip'
-                };
-
-                if (highlightTraceIndex !== -1) {
-                    Plotly.deleteTraces('plotly-graph', highlightTraceIndex).then(() => {
-                        Plotly.addTraces('plotly-graph', trace).then(() => {
-                            highlightTraceIndex = graph.data.length - 1;
-                        });
-                    });
-                } else {
-                    Plotly.addTraces('plotly-graph', trace).then(() => {
-                        highlightTraceIndex = graph.data.length - 1;
-                    });
-                }
-            });
-
-            document.getElementById('resetBtn').addEventListener('click', function() {
-                document.getElementById('searchBox').value = '';
-                if (highlightTraceIndex !== -1) {
-                    Plotly.deleteTraces('plotly-graph', highlightTraceIndex);
-                    highlightTraceIndex = -1;
-                }
-                
-                // Reset the camera back to the default origin view
-                Plotly.relayout('plotly-graph', {
-                    'scene.camera.center': {x: 0, y: 0, z: 0},
-                    'scene.camera.eye': {x: 1.25, y: 1.25, z: 1.25}
+                graph.on('plotly_click', function(data) {
+                    if (!data || !data.points || data.points.length === 0) return;
+                    const pt = data.points[0];
+                    // Ignore clicks on the highlight ring itself or lines/cones
+                    if (!pt || pt.curveNumber === graph.data.length - 1) return;
+                    if (typeof pt.x === 'number' && typeof pt.y === 'number' && typeof pt.z === 'number') {
+                        const label = (typeof pt.text === 'string') ? pt.text : null;
+                        // Defer slightly so Plotly's internal mouseup finishes cleanly first
+                        setTimeout(() => focusOnPoint(pt.x, pt.y, pt.z, label, false), 10);
+                    }
                 });
-            });
+
+                document.getElementById('viewBtn').addEventListener('click', function() {
+                    const name = document.getElementById('searchBox').value;
+                    if (!searchData[name]) {
+                        alert("Galaxy not found! Please check the spelling or select from the dropdown.");
+                        return;
+                    }
+                    const isLG = graph.layout.title.text.includes('LG Barycenter');
+                    const frame = isLG ? 'lg' : 'h';
+                    const coords = searchData[name][frame];
+                    focusOnPoint(coords.x, coords.y, coords.z, name, true);
+                });
+
+                document.getElementById('resetBtn').addEventListener('click', function() {
+                    document.getElementById('searchBox').value = '';
+                    const highlightIdx = graph.data.length - 1;
+                    Plotly.restyle(graph, { x: [[]], y: [[]], z: [[]], text: [[]] }, [highlightIdx]);
+                    Plotly.relayout(graph, {
+                        'scene.camera.center': { x: 0, y: 0, z: 0 },
+                        'scene.camera.eye': { x: 1.25, y: 1.25, z: 1.25 }
+                    });
+                });
+            }
+
+            initBindings();
         </script>
     </body>
     </html>
     """
 
-    # 6. Stream output directly to file to prevent MemoryError
-    print(f"Exporting application to {OUTPUT_HTML}...")
-    
-    # Split using our new safe tokens
-    part1, rest = html_template.split('@@PLOTLY_GRAPH_HERE@@')
-    part2, part3 = rest.split('@@SEARCH_DATA_HERE@@')
+    out_dir = os.path.dirname(os.path.abspath(__file__))
+    out_path = os.path.join(out_dir, OUTPUT_HTML)
+    print(f"Exporting application to {out_path}...")
 
-    # Write sequentially to the hard drive
-    with open(OUTPUT_HTML, 'w', encoding='utf-8') as f:
+    part1, rest = html_template.split("@@PLOTLY_GRAPH_HERE@@")
+    part2, part3 = rest.split("@@SEARCH_DATA_HERE@@")
+
+    with open(out_path, "w", encoding="utf-8") as f:
         f.write(part1)
         f.write(plotly_html)
         f.write(part2)
         f.write(search_json)
         f.write(part3)
-    
-    # Launch automatically in default browser
-    filepath = os.path.realpath(OUTPUT_HTML)
-    webbrowser.open(f'file://{filepath}')
-    print("Success! Process complete.")
+
+    os.chdir(out_dir)
+
+    class QuietHandler(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, format, *args):
+            pass
+
+    socketserver.TCPServer.allow_reuse_address = True
+    with socketserver.TCPServer(("127.0.0.1", PORT), QuietHandler) as httpd:
+        url = f"http://127.0.0.1:{PORT}/{OUTPUT_HTML}"
+        print(f"Serving 3D Map at {url}  (Press Ctrl+C to stop)")
+        threading.Timer(0.5, lambda: subprocess.run(["open", url])).start()
+        try:
+            httpd.serve_forever()
+        except KeyboardInterrupt:
+            print("\nServer stopped.")
