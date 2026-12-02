@@ -1,12 +1,14 @@
 import os
 import json
+import argparse
 import http.server
 import socketserver
-import subprocess
 import threading
+import webbrowser
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
+from plotly.colors import sample_colorscale
 
 # ==========================================
 # CONFIGURATION & CONSTANTS
@@ -17,6 +19,17 @@ INPUT_CSV = (
 OUTPUT_HTML = "index.html"
 PORT = 8050
 N_MC = 200
+SEED = 42  # Fixed seed -> identical Monte Carlo output on every run
+
+# Which galactic Cartesian column is drawn on the plot's (x, y, z) axes.
+# ("Z", "X", "Y") puts the long Z direction (Virgo, north galactic pole) along the
+# horizontal axis and is right-handed (a cyclic shift of X, Y, Z).
+# Swapping just two axes, e.g. ("Z", "Y", "X"), gives a mirror image of the sky.
+PLOT_AXES = ("Z", "X", "Y")
+
+# Uncertainties assumed where the catalogue has none (flagged in the hover text)
+DEFAULT_VLOS_ERR = 10.0  # km/s
+DEFAULT_DMOD_ERR = 0.1  # mag
 
 # Subtle Arrow & Cluster Halo Settings
 VEL_ARROW_SCALE = 0.0005  # Subtle: 500 km/s -> 0.25 Mpc arrow
@@ -194,8 +207,19 @@ def process_data(filepath: str) -> tuple:
         print(f"Error: File {filepath} not found!")
         exit(1)
 
-    df["Vlos_err"] = df["Vlos_err"].fillna(10.0)
-    df["D_mod_err"] = df["D_mod_err"].fillna(0.1)
+    # Remember which uncertainties are assumed (not measured) so the hover can say so
+    d_assumed = df["D_mod_err"].isna()
+    v_assumed = df["Vlos_err"].isna()
+    print(
+        f"Assumed uncertainties: {int(d_assumed.sum())} D_mod_err "
+        f"({DEFAULT_DMOD_ERR} mag), {int(v_assumed.sum())} Vlos_err "
+        f"({DEFAULT_VLOS_ERR} km/s)"
+    )
+    df["D_flag"] = np.where(d_assumed, " (σ assumed)", "")
+    df["V_flag"] = np.where(v_assumed, " (σ assumed)", "")
+
+    df["Vlos_err"] = df["Vlos_err"].fillna(DEFAULT_VLOS_ERR)
+    df["D_mod_err"] = df["D_mod_err"].fillna(DEFAULT_DMOD_ERR)
 
     num_objects = len(df)
     mc_arrays = {
@@ -203,11 +227,10 @@ def process_data(filepath: str) -> tuple:
         for k in ["X_h", "Y_h", "Z_h", "X_lg", "Y_lg", "Z_lg", "r_lg", "v_lg", "D_h"]
     }
 
+    rng = np.random.default_rng(SEED)
     for i in range(N_MC):
-        d_sampled = distance_modulus_to_mpc(
-            np.random.normal(df["D_mod"], df["D_mod_err"])
-        )
-        v_sampled = np.random.normal(df["Vlos"], df["Vlos_err"])
+        d_sampled = distance_modulus_to_mpc(rng.normal(df["D_mod"], df["D_mod_err"]))
+        v_sampled = rng.normal(df["Vlos"], df["Vlos_err"])
 
         xh, yh, zh, xlg, ylg, zlg, rlg, vlg = transform_coordinates_single(
             df["l"].values,
@@ -268,6 +291,21 @@ def process_data(filepath: str) -> tuple:
 # ==========================================
 # VISUALIZATION GENERATION
 # ==========================================
+def zero_centered_colorscale(vmin: float, vmax: float, base: str = "RdBu_r") -> list:
+    """Colorscale over [vmin, vmax] that keeps white (the middle of `base`) at 0 km/s,
+    so the bar can start at the lowest real velocity without shifting what 0 looks like."""
+    values = sorted(set(np.linspace(vmin, vmax, 41).tolist() + [0.0]))
+    values = [v for v in values if vmin <= v <= vmax]
+    stops = []
+    for v in values:
+        if v < 0:
+            t = 0.5 - 0.5 * v / vmin
+        else:
+            t = 0.5 + 0.5 * v / vmax if vmax > 0 else 0.5
+        stops.append([(v - vmin) / (vmax - vmin), sample_colorscale(base, [t])[0]])
+    return stops
+
+
 def make_sphere_mesh(cx, cy, cz, radius, color, name, visible):
     """Creates a subtle translucent 3D sphere showing a cluster/infall zone."""
     u = np.linspace(0, 2 * np.pi, 24)
@@ -293,26 +331,32 @@ def build_3d_map(df: pd.DataFrame, refs_df: pd.DataFrame) -> go.Figure:
     """Builds the interactive 3D Plotly Figure."""
     print("Building interactive 3D UI...")
     fig = go.Figure()
+    ax_x, ax_y, ax_z = PLOT_AXES
 
     def add_frame_traces(frame_suffix, is_visible):
         vel_col = "v_LG" if frame_suffix == "lg" else "Vlos_mean"
         dist_col = "r_LG" if frame_suffix == "lg" else "D"
         dist_err_col = "r_LG_err" if frame_suffix == "lg" else "D_err"
         vel_err_col = "v_LG_err" if frame_suffix == "lg" else "Vlos_err"
+        # Colour range: data min/max rounded outwards to the nearest 50 km/s
+        vmin = float(np.floor(df[vel_col].min() / 50.0) * 50.0)
+        vmax = float(np.ceil(df[vel_col].max() / 50.0) * 50.0)
 
         # 1. Dwarf Galaxies
         fig.add_trace(
             go.Scatter3d(
-                x=df[f"Z_{frame_suffix}"],
-                y=df[f"Y_{frame_suffix}"],
-                z=df[f"X_{frame_suffix}"],
+                x=df[f"{ax_x}_{frame_suffix}"],
+                y=df[f"{ax_y}_{frame_suffix}"],
+                z=df[f"{ax_z}_{frame_suffix}"],
                 mode="markers",
                 name=f"Galaxies ({len(df)})",
                 visible=is_visible,
                 marker=dict(
                     size=4,
                     color=df[vel_col],
-                    colorscale="RdBu_r",
+                    colorscale=zero_centered_colorscale(vmin, vmax),
+                    cmin=vmin,  # bar starts at the lowest velocity in the data
+                    cmax=vmax,  # white = 0 km/s, red = receding, blue = approaching
                     colorbar=dict(
                         title=f"Vel ({frame_suffix}) km/s",
                         x=0.01,
@@ -332,14 +376,16 @@ def build_3d_map(df: pd.DataFrame, refs_df: pd.DataFrame) -> go.Figure:
                         df["l"],
                         df["b"],
                         df["Cluster"],
+                        df["D_flag"],
+                        df["V_flag"],
                     ),
                     axis=-1,
                 ),
                 hovertemplate=(
                     "<b>%{text}</b><br>"
                     "Region: %{customdata[6]}<br><br>"
-                    + f"Distance ({'Helio' if frame_suffix == 'h' else 'LG'}): %{{customdata[0]:.2f}} ± %{{customdata[1]:.2f}} Mpc<br>"
-                    + f"Velocity ({'Helio' if frame_suffix == 'h' else 'LG'}): %{{customdata[2]:.2f}} ± %{{customdata[3]:.2f}} km/s<br>"
+                    + f"Distance ({'Helio' if frame_suffix == 'h' else 'LG'}): %{{customdata[0]:.2f}} ± %{{customdata[1]:.2f}} Mpc%{{customdata[7]}}<br>"
+                    + f"Velocity ({'Helio' if frame_suffix == 'h' else 'LG'}): %{{customdata[2]:.2f}} ± %{{customdata[3]:.2f}} km/s%{{customdata[8]}}<br>"
                     + "Coords (l, b): %{customdata[4]:.2f}°, %{customdata[5]:.2f}°<br>"
                     + "<i>Click point to center zoom here</i><extra></extra>"
                 ),
@@ -348,9 +394,9 @@ def build_3d_map(df: pd.DataFrame, refs_df: pd.DataFrame) -> go.Figure:
 
         # 2. Subtle Radial Velocity Arrows
         sub_arrow = df[df[dist_col] <= ARROW_MAX_DIST].copy()
-        px_arr = sub_arrow[f"Z_{frame_suffix}"].values
-        py_arr = sub_arrow[f"Y_{frame_suffix}"].values
-        pz_arr = sub_arrow[f"X_{frame_suffix}"].values
+        px_arr = sub_arrow[f"{ax_x}_{frame_suffix}"].values
+        py_arr = sub_arrow[f"{ax_y}_{frame_suffix}"].values
+        pz_arr = sub_arrow[f"{ax_z}_{frame_suffix}"].values
         r_norm = np.sqrt(px_arr**2 + py_arr**2 + pz_arr**2)
         r_norm = np.where(r_norm == 0, 1e-6, r_norm)
 
@@ -428,9 +474,9 @@ def build_3d_map(df: pd.DataFrame, refs_df: pd.DataFrame) -> go.Figure:
             vel_col_ref = "v_LG" if frame_suffix == "lg" else "Vlos"
             fig.add_trace(
                 go.Scatter3d(
-                    x=[row[f"Z_{frame_suffix}"]],
-                    y=[row[f"Y_{frame_suffix}"]],
-                    z=[row[f"X_{frame_suffix}"]],
+                    x=[row[f"{ax_x}_{frame_suffix}"]],
+                    y=[row[f"{ax_y}_{frame_suffix}"]],
+                    z=[row[f"{ax_z}_{frame_suffix}"]],
                     mode="markers+text",
                     name=row["name"],
                     text=[row["name"]],
@@ -456,9 +502,9 @@ def build_3d_map(df: pd.DataFrame, refs_df: pd.DataFrame) -> go.Figure:
         for _, row in halo_refs.iterrows():
             fig.add_trace(
                 make_sphere_mesh(
-                    cx=row[f"Z_{frame_suffix}"],
-                    cy=row[f"Y_{frame_suffix}"],
-                    cz=row[f"X_{frame_suffix}"],
+                    cx=row[f"{ax_x}_{frame_suffix}"],
+                    cy=row[f"{ax_y}_{frame_suffix}"],
+                    cz=row[f"{ax_z}_{frame_suffix}"],
                     radius=row["halo_r"],
                     color=row["color"],
                     name=f"{row['name']} Zone ({row['halo_r']} Mpc)",
@@ -471,9 +517,9 @@ def build_3d_map(df: pd.DataFrame, refs_df: pd.DataFrame) -> go.Figure:
         m31_row = refs_df[refs_df["name"] == "M31 (Andromeda)"].iloc[0]
         fig.add_trace(
             go.Scatter3d(
-                x=[mw_row[f"Z_{frame_suffix}"], m31_row[f"Z_{frame_suffix}"]],
-                y=[mw_row[f"Y_{frame_suffix}"], m31_row[f"Y_{frame_suffix}"]],
-                z=[mw_row[f"X_{frame_suffix}"], m31_row[f"X_{frame_suffix}"]],
+                x=[mw_row[f"{ax_x}_{frame_suffix}"], m31_row[f"{ax_x}_{frame_suffix}"]],
+                y=[mw_row[f"{ax_y}_{frame_suffix}"], m31_row[f"{ax_y}_{frame_suffix}"]],
+                z=[mw_row[f"{ax_z}_{frame_suffix}"], m31_row[f"{ax_z}_{frame_suffix}"]],
                 mode="lines",
                 name="M31 Radial Track",
                 visible=is_visible,
@@ -637,9 +683,9 @@ def build_3d_map(df: pd.DataFrame, refs_df: pd.DataFrame) -> go.Figure:
         font=dict(color="white"),
         scene=dict(
             dragmode="turntable",
-            xaxis_title="Z (Mpc)",
-            yaxis_title="Y (Mpc)",
-            zaxis_title="X (Mpc)",
+            xaxis_title=f"{ax_x} (Mpc)",
+            yaxis_title=f"{ax_y} (Mpc)",
+            zaxis_title=f"{ax_z} (Mpc)",
             xaxis=dict(range=[-15, 15], gridcolor="#333", backgroundcolor="black"),
             yaxis=dict(range=[-15, 15], gridcolor="#333", backgroundcolor="black"),
             zaxis=dict(range=[-15, 15], gridcolor="#333", backgroundcolor="black"),
@@ -654,37 +700,37 @@ def build_3d_map(df: pd.DataFrame, refs_df: pd.DataFrame) -> go.Figure:
 # MAIN EXECUTION WITH LOCAL HTTP SERVER
 # ==========================================
 if __name__ == "__main__":
-    df_main, refs_main = process_data(INPUT_CSV)
+    parser = argparse.ArgumentParser(description="Build the interactive 3D map.")
+    parser.add_argument("csv", nargs="?", default=INPUT_CSV, help="input catalogue CSV")
+    args = parser.parse_args()
+
+    df_main, refs_main = process_data(args.csv)
     figure = build_3d_map(df_main, refs_main)
 
-    # Put reference structures first, then all 1,081 galaxies cleanly serialized
+    def search_entry(row):
+        """Plot-space coordinates of one object in both frames, for the search box."""
+        return {
+            frame: {
+                "x": float(row[f"{PLOT_AXES[0]}_{frame}"]),
+                "y": float(row[f"{PLOT_AXES[1]}_{frame}"]),
+                "z": float(row[f"{PLOT_AXES[2]}_{frame}"]),
+            }
+            for frame in ("h", "lg")
+        }
+
+    # Put reference structures first, then all galaxies cleanly serialized
     search_dict = {}
     for _, row in refs_main.iterrows():
-        search_dict[str(row["name"]).strip()] = {
-            "h": {
-                "x": float(row["Z_h"]),
-                "y": float(row["Y_h"]),
-                "z": float(row["X_h"]),
-            },
-            "lg": {
-                "x": float(row["Z_lg"]),
-                "y": float(row["Y_lg"]),
-                "z": float(row["X_lg"]),
-            },
-        }
+        search_dict[str(row["name"]).strip()] = search_entry(row)
     for _, row in df_main.iterrows():
-        search_dict[str(row["name"]).strip()] = {
-            "h": {
-                "x": float(row["Z_h"]),
-                "y": float(row["Y_h"]),
-                "z": float(row["X_h"]),
-            },
-            "lg": {
-                "x": float(row["Z_lg"]),
-                "y": float(row["Y_lg"]),
-                "z": float(row["X_lg"]),
-            },
-        }
+        search_dict[str(row["name"]).strip()] = search_entry(row)
+
+    n_expected = len(refs_main) + len(df_main)
+    if len(search_dict) != n_expected:
+        print(
+            f"Warning: {n_expected - len(search_dict)} duplicate object name(s) "
+            "collapsed in the search index (later entry wins)."
+        )
     search_json = json.dumps(search_dict, allow_nan=False)
 
     plotly_html = figure.to_html(
@@ -784,7 +830,7 @@ if __name__ == "__main__":
     <body>
         <div id="search-container">
             <div id="search-wrapper">
-                <input type="text" id="searchBox" autocomplete="off" placeholder="Search 1,087 objects...">
+                <input type="text" id="searchBox" autocomplete="off" placeholder="Search @@N_OBJECTS@@ objects...">
                 <div id="dropdown-list"></div>
             </div>
             <button id="viewBtn">View</button>
@@ -803,55 +849,25 @@ if __name__ == "__main__":
             const searchBox = document.getElementById('searchBox');
             const dropdown = document.getElementById('dropdown-list');
             let activeIndex = -1;
+            let selectedName = null;  // currently highlighted object, re-applied on frame/radius change
 
-            // Compute exact data bounding box in Plotly 3D normalized coordinates
+            function activeFrame(graph) {
+                return graph.layout.title.text.includes('LG Barycenter') ? 'lg' : 'h';
+            }
+
+            // Plotly (aspectmode='data') centres each axis on the middle of its CURRENT range
+            // and divides by the largest range span. The ranges change with the radius slider,
+            // so read them live instead of using the extent of the data.
             function getSceneScale(graph) {
-                const isLG = graph.layout.title.text.includes('LG Barycenter');
-                const frameKey = isLG ? 'lg' : 'h';
-
-                let minX = Infinity, maxX = -Infinity;
-                let minY = Infinity, maxY = -Infinity;
-                let minZ = Infinity, maxZ = -Infinity;
-
-                // Include all galaxy & reference points in active frame
-                for (let i = 0; i < allNames.length; i++) {
-                    const p = searchData[allNames[i]][frameKey];
-                    if (p.x < minX) minX = p.x; if (p.x > maxX) maxX = p.x;
-                    if (p.y < minY) minY = p.y; if (p.y > maxY) maxY = p.y;
-                    if (p.z < minZ) minZ = p.z; if (p.z > maxZ) maxZ = p.z;
-                }
-
-                // Also include translucent cluster spheres in the active frame
-                const numTraces = graph.data.length - 1;
-                const half = numTraces / 2;
-                const startIdx = isLG ? half : 0;
-                const endIdx = isLG ? numTraces : half;
-
-                for (let t = startIdx; t < endIdx; t++) {
-                    const tr = graph.data[t];
-                    if (tr.type === 'surface' && tr.visible !== false && Array.isArray(tr.x)) {
-                        for (let r = 0; r < tr.x.length; r++) {
-                            for (let c = 0; c < tr.x[r].length; c++) {
-                                const vx = tr.x[r][c], vy = tr.y[r][c], vz = tr.z[r][c];
-                                if (vx < minX) minX = vx; if (vx > maxX) maxX = vx;
-                                if (vy < minY) minY = vy; if (vy > maxY) maxY = vy;
-                                if (vz < minZ) minZ = vz; if (vz > maxZ) maxZ = vz;
-                            }
-                        }
-                    }
-                }
-
-                // Plotly normalizes scene coordinates by the largest axis span (aspectmode='data')
-                const spanX = maxX - minX;
-                const spanY = maxY - minY;
-                const spanZ = maxZ - minZ;
-                const maxSpan = Math.max(spanX, spanY, spanZ) || 30.0;
-
-                const midX = (minX + maxX) / 2.0;
-                const midY = (minY + maxY) / 2.0;
-                const midZ = (minZ + maxZ) / 2.0;
-
-                return { maxSpan, midX, midY, midZ };
+                const sc = graph.layout.scene;
+                const rx = sc.xaxis.range, ry = sc.yaxis.range, rz = sc.zaxis.range;
+                const maxSpan = Math.max(rx[1] - rx[0], ry[1] - ry[0], rz[1] - rz[0]) || 30.0;
+                return {
+                    maxSpan,
+                    midX: (rx[0] + rx[1]) / 2.0,
+                    midY: (ry[0] + ry[1]) / 2.0,
+                    midZ: (rz[0] + rz[1]) / 2.0
+                };
             }
 
             function focusOnPoint(x, y, z, labelText = null, zoomIn = false) {
@@ -888,6 +904,14 @@ if __name__ == "__main__":
                 });
             }
 
+            // Re-apply the current selection in whichever frame / radius is now active
+            function refocusSelected() {
+                const graph = document.getElementById('plotly-graph');
+                if (!selectedName || !searchData[selectedName]) return;
+                const c = searchData[selectedName][activeFrame(graph)];
+                focusOnPoint(c.x, c.y, c.z, selectedName, false);
+            }
+
             function selectGalaxy(name) {
                 const graph = document.getElementById('plotly-graph');
                 if (!searchData[name]) {
@@ -902,9 +926,8 @@ if __name__ == "__main__":
                 }
                 searchBox.value = name;
                 dropdown.style.display = 'none';
-                const isLG = graph.layout.title.text.includes('LG Barycenter');
-                const frame = isLG ? 'lg' : 'h';
-                const coords = searchData[name][frame];
+                selectedName = name;
+                const coords = searchData[name][activeFrame(graph)];
                 focusOnPoint(coords.x, coords.y, coords.z, name, true);
             }
 
@@ -983,7 +1006,20 @@ if __name__ == "__main__":
                     if (typeof pt.x === 'number' && typeof pt.y === 'number' && typeof pt.z === 'number') {
                         const label = (typeof pt.text === 'string') ? pt.text : null;
                         if (label) searchBox.value = label;
+                        selectedName = (label && searchData[label]) ? label : null;
                         setTimeout(() => focusOnPoint(pt.x, pt.y, pt.z, label, false), 15);
+                    }
+                });
+
+                // Frame toggle: move the ring + camera lock to the selection's position in the new frame
+                graph.on('plotly_buttonclicked', function() {
+                    setTimeout(refocusSelected, 150);
+                });
+
+                // Radius slider: the scene normalisation changes, so re-lock the camera centre
+                graph.on('plotly_relayout', function(ev) {
+                    if (ev && Object.keys(ev).some(k => k.startsWith('scene.xaxis.range'))) {
+                        refocusSelected();
                     }
                 });
 
@@ -994,6 +1030,7 @@ if __name__ == "__main__":
                 document.getElementById('resetBtn').addEventListener('click', function() {
                     searchBox.value = '';
                     dropdown.style.display = 'none';
+                    selectedName = null;
                     const highlightIdx = graph.data.length - 1;
                     Plotly.restyle(graph, { x: [[]], y: [[]], z: [[]], text: [[]] }, [highlightIdx]).then(() => {
                         Plotly.relayout(graph, {
@@ -1009,6 +1046,8 @@ if __name__ == "__main__":
     </body>
     </html>
     """
+
+    html_template = html_template.replace("@@N_OBJECTS@@", f"{len(search_dict):,}")
 
     out_dir = os.path.dirname(os.path.abspath(__file__))
     out_path = os.path.join(out_dir, OUTPUT_HTML)
@@ -1034,7 +1073,7 @@ if __name__ == "__main__":
     with socketserver.TCPServer(("127.0.0.1", PORT), QuietHandler) as httpd:
         url = f"http://127.0.0.1:{PORT}/{OUTPUT_HTML}"
         print(f"Serving 3D Map at {url}  (Press Ctrl+C to stop)")
-        threading.Timer(0.5, lambda: subprocess.run(["open", url])).start()
+        threading.Timer(0.5, lambda: webbrowser.open(url)).start()
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:
