@@ -1,0 +1,732 @@
+name,l,b,Vlos,Vlos_err,ref_velocity,D_mod,D_mod_err,ref_Distance
+CF4-0001,359.2117,-0.6057,10.0,10.0,CF4 (Vlos_err assumed),20.369,0.1,CF4 (D_mod_err assumed)
+CF4-0002,272.1595,-68.9493,-51.0,10.0,CF4 (Vlos_err assumed),23.15,0.1,CF4 (D_mod_err assumed)
+CF4-0003,25.3411,-18.3951,-56.0,10.0,CF4 (Vlos_err assumed),23.53,0.1,CF4 (D_mod_err assumed)
+CF4-0004,196.9037,52.4223,24.0,10.0,CF4 (Vlos_err assumed),24.3,0.1,CF4 (D_mod_err assumed)
+CF4-0005,129.7378,-60.5774,-231.0,10.0,CF4 (Vlos_err assumed),24.34,0.1,CF4 (D_mod_err assumed)
+CF4-0006,121.5053,-21.7887,-272.0,10.0,CF4 (Vlos_err assumed),24.199,0.051,CF4
+CF4-0007,147.8169,-15.5202,-325.0,10.0,CF4 (Vlos_err assumed),24.52,0.1,CF4 (D_mod_err assumed)
+CF4-0008,322.9064,-47.3689,194.0,10.0,CF4 (Vlos_err assumed),24.77,0.1,CF4 (D_mod_err assumed)
+CF4-0009,94.7762,-43.5542,-183.0,10.0,CF4 (Vlos_err assumed),24.88,0.1,CF4 (D_mod_err assumed)
+CF4-0010,34.0494,-31.3427,-139.0,10.0,CF4 (Vlos_err assumed),24.9,0.1,CF4 (D_mod_err assumed)
+CF4-0011,75.8635,-73.6245,-121.0,10.0,CF4 (Vlos_err assumed),24.91,0.1,CF4 (D_mod_err assumed)
+CF4-0012,21.0551,-16.2851,-78.0,10.0,CF4 (Vlos_err assumed),25.12,0.1,CF4 (D_mod_err assumed)
+CF4-0013,164.6636,42.8855,-25.0,10.0,CF4 (Vlos_err assumed),25.63,0.1,CF4 (D_mod_err assumed)
+CF4-0014,113.8879,-16.9171,-331.0,10.0,CF4 (Vlos_err assumed),25.53,0.1,CF4 (D_mod_err assumed)
+CF4-0015,262.1418,23.0399,380.0,10.0,CF4 (Vlos_err assumed),25.643,0.1,CF4 (D_mod_err assumed)
+CF4-0016,246.1482,39.8755,324.0,10.0,CF4 (Vlos_err assumed),25.75,0.1,CF4 (D_mod_err assumed)
+CF4-0017,233.2,43.7837,300.0,10.0,CF4 (Vlos_err assumed),25.73,0.1,CF4 (D_mod_err assumed)
+CF4-0018,332.8691,-75.73,119.0,10.0,CF4 (Vlos_err assumed),26.054,0.41,CF4
+CF4-0019,83.8788,44.4092,-78.0,10.0,CF4 (Vlos_err assumed),26.35,0.1,CF4 (D_mod_err assumed)
+CF4-0020,294.2371,-42.0038,316.0,10.0,CF4 (Vlos_err assumed),26.45,0.1,CF4 (D_mod_err assumed)
+CF4-0021,357.8449,-80.7097,160.0,10.0,CF4 (Vlos_err assumed),26.38,0.1,CF4 (D_mod_err assumed)
+CF4-0022,343.9189,-50.1914,123.0,10.0,CF4 (Vlos_err assumed),26.41,0.1,CF4 (D_mod_err assumed)
+CF4-0023,273.6743,-73.1201,396.0,10.0,CF4 (Vlos_err assumed),26.524,0.41,CF4
+CF4-0024,310.7346,76.9794,217.0,10.0,CF4 (Vlos_err assumed),26.65,0.1,CF4 (D_mod_err assumed)
+CF4-0025,17.7293,-61.277,290.0,10.0,CF4 (Vlos_err assumed),26.7,0.1,CF4 (D_mod_err assumed)
+CF4-0026,11.8671,-70.8601,63.0,10.0,CF4 (Vlos_err assumed),26.68,0.1,CF4 (D_mod_err assumed)
+CF4-0027,63.7123,71.9922,63.0,10.0,CF4 (Vlos_err assumed),26.67,0.1,CF4 (D_mod_err assumed)
+CF4-0028,299.2077,-79.4187,145.0,10.0,CF4 (Vlos_err assumed),26.694,0.4,CF4
+CF4-0029,25.6235,70.3578,160.0,10.0,CF4 (Vlos_err assumed),26.76,0.1,CF4 (D_mod_err assumed)
+CF4-0030,137.4674,72.844,216.0,10.0,CF4 (Vlos_err assumed),27.03,0.1,CF4 (D_mod_err assumed)
+CF4-0031,109.0931,-22.3774,-136.0,10.0,CF4 (Vlos_err assumed),27.01,0.1,CF4 (D_mod_err assumed)
+CF4-0032,328.5515,-17.8494,302.0,10.0,CF4 (Vlos_err assumed),26.98,0.1,CF4 (D_mod_err assumed)
+CF4-0033,339.0452,62.6038,287.0,10.0,CF4 (Vlos_err assumed),27.03,0.1,CF4 (D_mod_err assumed)
+CF4-0034,166.1977,72.7446,251.0,10.0,CF4 (Vlos_err assumed),27.07,0.1,CF4 (D_mod_err assumed)
+CF4-0035,297.9533,-25.2227,738.0,10.0,CF4 (Vlos_err assumed),27.11,0.1,CF4 (D_mod_err assumed)
+CF4-0036,111.142,61.3082,56.0,10.0,CF4 (Vlos_err assumed),27.08,0.1,CF4 (D_mod_err assumed)
+CF4-0037,326.8056,9.3372,522.0,10.0,CF4 (Vlos_err assumed),27.18,0.1,CF4 (D_mod_err assumed)
+CF4-0038,82.0084,64.4768,150.0,10.0,CF4 (Vlos_err assumed),27.21,0.1,CF4 (D_mod_err assumed)
+CF4-0039,301.4359,-16.9133,421.0,10.0,CF4 (Vlos_err assumed),27.23,0.1,CF4 (D_mod_err assumed)
+CF4-0040,127.0348,-27.0102,-47.0,10.0,CF4 (Vlos_err assumed),27.343,0.1,CF4
+CF4-0041,128.4087,80.6046,331.0,10.0,CF4 (Vlos_err assumed),27.34,0.1,CF4 (D_mod_err assumed)
+CF4-0042,160.5182,78.0085,245.0,10.0,CF4 (Vlos_err assumed),27.278,0.1,CF4 (D_mod_err assumed)
+CF4-0043,89.7338,73.1168,214.0,10.0,CF4 (Vlos_err assumed),27.41,0.1,CF4 (D_mod_err assumed)
+CF4-0044,351.4759,-78.117,222.0,10.0,CF4 (Vlos_err assumed),27.48,0.1,CF4 (D_mod_err assumed)
+CF4-0045,315.8418,25.3539,333.0,10.0,CF4 (Vlos_err assumed),27.47,0.1,CF4 (D_mod_err assumed)
+CF4-0046,319.7055,10.0458,620.0,10.0,CF4 (Vlos_err assumed),27.44,0.1,CF4 (D_mod_err assumed)
+CF4-0047,157.5687,66.4449,229.0,10.0,CF4 (Vlos_err assumed),27.49,0.1,CF4 (D_mod_err assumed)
+CF4-0048,138.5167,10.6899,-35.0,10.0,CF4 (Vlos_err assumed),27.434,0.1,CF4 (D_mod_err assumed)
+CF4-0049,314.8603,30.1059,407.0,10.0,CF4 (Vlos_err assumed),27.463,1.91,CF4
+CF4-0050,77.7935,73.4464,188.0,10.0,CF4 (Vlos_err assumed),27.55,0.1,CF4 (D_mod_err assumed)
+CF4-0051,69.7156,73.9588,221.0,10.0,CF4 (Vlos_err assumed),27.51,0.1,CF4 (D_mod_err assumed)
+CF4-0052,129.6839,-10.2098,61.0,10.0,CF4 (Vlos_err assumed),27.59,0.1,CF4 (D_mod_err assumed)
+CF4-0053,294.8535,24.0502,609.0,10.0,CF4 (Vlos_err assumed),27.56,0.1,CF4 (D_mod_err assumed)
+CF4-0054,148.5212,13.6572,111.0,10.0,CF4 (Vlos_err assumed),27.6,0.1,CF4 (D_mod_err assumed)
+CF4-0055,98.2361,-87.8903,305.0,10.0,CF4 (Vlos_err assumed),27.629,0.345,CF4
+CF4-0056,133.9834,26.5373,12.0,10.0,CF4 (Vlos_err assumed),27.63,0.1,CF4 (D_mod_err assumed)
+CF4-0057,143.3844,14.4237,78.0,10.0,CF4 (Vlos_err assumed),27.67,0.1,CF4 (D_mod_err assumed)
+CF4-0058,144.2907,32.7758,138.0,10.0,CF4 (Vlos_err assumed),27.663,0.1,CF4 (D_mod_err assumed)
+CF4-0059,119.7842,-80.9343,225.0,10.0,CF4 (Vlos_err assumed),27.71,0.1,CF4 (D_mod_err assumed)
+CF4-0060,121.0094,-82.7744,229.0,10.0,CF4 (Vlos_err assumed),27.75,0.1,CF4 (D_mod_err assumed)
+CF4-0061,94.9742,21.5182,-139.0,10.0,CF4 (Vlos_err assumed),27.7,0.1,CF4 (D_mod_err assumed)
+CF4-0062,319.8241,13.3734,391.0,10.0,CF4 (Vlos_err assumed),27.74,0.1,CF4 (D_mod_err assumed)
+CF4-0063,150.2061,29.1342,127.0,10.0,CF4 (Vlos_err assumed),27.81,0.361,CF4
+CF4-0064,125.3321,55.4659,136.0,10.0,CF4 (Vlos_err assumed),27.794,0.68,CF4
+CF4-0065,141.879,40.8662,7.0,10.0,CF4 (Vlos_err assumed),27.792,0.116,CF4
+CF4-0066,149.2971,34.9492,19.0,10.0,CF4 (Vlos_err assumed),27.78,0.1,CF4 (D_mod_err assumed)
+CF4-0067,323.0212,13.7543,631.0,10.0,CF4 (Vlos_err assumed),27.91,0.1,CF4 (D_mod_err assumed)
+CF4-0068,148.2828,83.7204,308.0,10.0,CF4 (Vlos_err assumed),27.88,0.1,CF4 (D_mod_err assumed)
+CF4-0069,309.7316,25.8384,468.0,10.0,CF4 (Vlos_err assumed),27.923,0.13,CF4
+CF4-0070,4.5154,-77.1712,423.0,10.0,CF4 (Vlos_err assumed),27.935,0.372,CF4
+CF4-0071,35.1643,89.4096,374.0,10.0,CF4 (Vlos_err assumed),27.98,0.1,CF4 (D_mod_err assumed)
+CF4-0072,265.2927,-52.6583,599.0,10.0,CF4 (Vlos_err assumed),28.024,0.41,CF4
+CF4-0073,307.8845,17.0813,589.0,10.0,CF4 (Vlos_err assumed),28.063,0.14,CF4
+CF4-0074,151.9034,63.2744,249.0,10.0,CF4 (Vlos_err assumed),28.08,0.1,CF4 (D_mod_err assumed)
+CF4-0075,142.1005,-27.0071,242.0,10.0,CF4 (Vlos_err assumed),28.12,0.1,CF4 (D_mod_err assumed)
+CF4-0076,23.2737,78.986,276.0,10.0,CF4 (Vlos_err assumed),28.11,0.1,CF4 (D_mod_err assumed)
+CF4-0077,283.3708,-44.6382,482.0,10.0,CF4 (Vlos_err assumed),28.1,0.1,CF4 (D_mod_err assumed)
+CF4-0078,52.7445,-83.3441,299.0,10.0,CF4 (Vlos_err assumed),28.11,0.1,CF4 (D_mod_err assumed)
+CF4-0079,291.9664,-18.357,449.0,10.0,CF4 (Vlos_err assumed),28.11,0.1,CF4 (D_mod_err assumed)
+CF4-0080,128.4315,-46.0174,157.0,10.0,CF4 (Vlos_err assumed),28.104,0.8,CF4
+CF4-0081,10.6937,-74.5267,268.0,10.0,CF4 (Vlos_err assumed),28.15,0.1,CF4 (D_mod_err assumed)
+CF4-0082,111.2272,70.2398,215.0,10.0,CF4 (Vlos_err assumed),28.146,0.1,CF4 (D_mod_err assumed)
+CF4-0083,135.2864,63.9455,166.0,10.0,CF4 (Vlos_err assumed),28.165,0.1,CF4 (D_mod_err assumed)
+CF4-0084,127.417,47.3621,-82.0,10.0,CF4 (Vlos_err assumed),28.17,0.1,CF4 (D_mod_err assumed)
+CF4-0085,140.8889,-31.5899,184.0,10.0,CF4 (Vlos_err assumed),28.154,0.41,CF4
+CF4-0086,138.9093,63.0445,210.0,10.0,CF4 (Vlos_err assumed),28.16,0.1,CF4 (D_mod_err assumed)
+CF4-0087,317.7324,25.6469,561.0,10.0,CF4 (Vlos_err assumed),28.21,0.1,CF4 (D_mod_err assumed)
+CF4-0088,107.4055,64.1905,229.0,10.0,CF4 (Vlos_err assumed),28.22,0.1,CF4 (D_mod_err assumed)
+CF4-0089,129.5671,7.0989,36.0,10.0,CF4 (Vlos_err assumed),28.22,0.1,CF4 (D_mod_err assumed)
+CF4-0090,127.8364,37.3276,-93.0,10.0,CF4 (Vlos_err assumed),28.28,0.1,CF4 (D_mod_err assumed)
+CF4-0091,279.7742,-21.4751,530.0,10.0,CF4 (Vlos_err assumed),28.28,0.1,CF4 (D_mod_err assumed)
+CF4-0092,126.2365,46.6205,468.0,10.0,CF4 (Vlos_err assumed),28.254,0.79,CF4
+CF4-0093,273.0753,-70.2885,393.0,10.0,CF4 (Vlos_err assumed),28.25,0.1,CF4 (D_mod_err assumed)
+CF4-0094,136.061,54.1198,82.0,10.0,CF4 (Vlos_err assumed),28.27,0.1,CF4 (D_mod_err assumed)
+CF4-0095,150.9996,80.1349,310.0,10.0,CF4 (Vlos_err assumed),28.33,0.1,CF4 (D_mod_err assumed)
+CF4-0096,121.8859,38.1564,-57.0,10.0,CF4 (Vlos_err assumed),28.32,0.1,CF4 (D_mod_err assumed)
+CF4-0097,120.7522,49.358,31.0,10.0,CF4 (Vlos_err assumed),28.37,0.1,CF4 (D_mod_err assumed)
+CF4-0098,162.285,81.5126,319.0,10.0,CF4 (Vlos_err assumed),28.34,0.1,CF4 (D_mod_err assumed)
+CF4-0099,152.0339,-21.6324,216.0,10.0,CF4 (Vlos_err assumed),28.35,0.1,CF4 (D_mod_err assumed)
+CF4-0100,101.1867,-84.7619,359.0,10.0,CF4 (Vlos_err assumed),28.41,0.1,CF4 (D_mod_err assumed)
+CF4-0101,65.7098,-80.022,376.0,10.0,CF4 (Vlos_err assumed),28.4,0.1,CF4 (D_mod_err assumed)
+CF4-0102,314.5849,31.9782,516.0,10.0,CF4 (Vlos_err assumed),28.418,0.1,CF4 (D_mod_err assumed)
+CF4-0103,124.8317,75.7555,314.0,10.0,CF4 (Vlos_err assumed),28.463,0.18,CF4
+CF4-0104,312.4346,22.1331,492.0,10.0,CF4 (Vlos_err assumed),28.48,0.1,CF4 (D_mod_err assumed)
+CF4-0105,311.4882,41.3756,668.0,10.0,CF4 (Vlos_err assumed),28.51,0.1,CF4 (D_mod_err assumed)
+CF4-0106,22.9604,80.5699,360.0,10.0,CF4 (Vlos_err assumed),28.57,0.1,CF4 (D_mod_err assumed)
+CF4-0107,136.8741,-28.7076,158.0,10.0,CF4 (Vlos_err assumed),28.56,0.1,CF4 (D_mod_err assumed)
+CF4-0108,317.1558,19.5004,506.0,10.0,CF4 (Vlos_err assumed),28.58,0.1,CF4 (D_mod_err assumed)
+CF4-0109,108.5234,-51.03,237.0,10.0,CF4 (Vlos_err assumed),28.59,0.1,CF4 (D_mod_err assumed)
+CF4-0110,268.9518,-21.1483,564.0,10.0,CF4 (Vlos_err assumed),28.57,0.1,CF4 (D_mod_err assumed)
+CF4-0111,125.4901,-11.3512,62.0,10.0,CF4 (Vlos_err assumed),28.57,0.1,CF4 (D_mod_err assumed)
+CF4-0112,144.5567,59.3128,229.0,10.0,CF4 (Vlos_err assumed),28.57,0.1,CF4 (D_mod_err assumed)
+CF4-0113,284.0652,10.4701,598.0,10.0,CF4 (Vlos_err assumed),28.64,0.1,CF4 (D_mod_err assumed)
+CF4-0114,128.8694,50.6015,66.0,10.0,CF4 (Vlos_err assumed),28.63,0.1,CF4 (D_mod_err assumed)
+CF4-0115,289.5849,27.8388,644.0,10.0,CF4 (Vlos_err assumed),28.63,0.1,CF4 (D_mod_err assumed)
+CF4-0116,292.4328,26.1791,632.0,10.0,CF4 (Vlos_err assumed),28.64,0.1,CF4 (D_mod_err assumed)
+CF4-0117,301.6422,29.0201,589.0,10.0,CF4 (Vlos_err assumed),28.64,0.1,CF4 (D_mod_err assumed)
+CF4-0118,131.0197,58.5813,320.0,10.0,CF4 (Vlos_err assumed),28.64,0.1,CF4 (D_mod_err assumed)
+CF4-0119,301.4054,26.8853,624.0,10.0,CF4 (Vlos_err assumed),28.63,0.1,CF4 (D_mod_err assumed)
+CF4-0120,154.4895,77.2578,269.0,10.0,CF4 (Vlos_err assumed),28.604,0.4,CF4
+CF4-0121,113.5014,58.0047,201.0,10.0,CF4 (Vlos_err assumed),28.664,0.4,CF4
+CF4-0122,139.7475,-32.8228,208.0,10.0,CF4 (Vlos_err assumed),28.7,0.1,CF4 (D_mod_err assumed)
+CF4-0123,315.1781,23.5416,582.0,10.0,CF4 (Vlos_err assumed),28.71,0.1,CF4 (D_mod_err assumed)
+CF4-0124,110.2358,57.6087,387.0,10.0,CF4 (Vlos_err assumed),28.69,0.1,CF4 (D_mod_err assumed)
+CF4-0125,284.535,27.0984,709.0,10.0,CF4 (Vlos_err assumed),28.69,0.1,CF4 (D_mod_err assumed)
+CF4-0126,261.0784,-38.7432,625.0,10.0,CF4 (Vlos_err assumed),28.74,0.1,CF4 (D_mod_err assumed)
+CF4-0127,136.2315,-0.4405,106.0,10.0,CF4 (Vlos_err assumed),28.74,0.1,CF4 (D_mod_err assumed)
+CF4-0128,134.1458,68.0828,279.0,10.0,CF4 (Vlos_err assumed),28.73,0.1,CF4 (D_mod_err assumed)
+CF4-0129,326.1058,-7.4257,603.0,10.0,CF4 (Vlos_err assumed),28.79,0.1,CF4 (D_mod_err assumed)
+CF4-0130,244.1748,-1.8423,494.0,10.0,CF4 (Vlos_err assumed),28.77,0.1,CF4 (D_mod_err assumed)
+CF4-0131,98.7078,54.7081,218.0,10.0,CF4 (Vlos_err assumed),28.77,0.1,CF4 (D_mod_err assumed)
+CF4-0132,140.2638,60.294,385.0,10.0,CF4 (Vlos_err assumed),28.82,0.1,CF4 (D_mod_err assumed)
+CF4-0133,305.7517,22.715,617.0,10.0,CF4 (Vlos_err assumed),28.82,0.1,CF4 (D_mod_err assumed)
+CF4-0134,303.8546,34.5248,645.0,10.0,CF4 (Vlos_err assumed),28.83,0.1,CF4 (D_mod_err assumed)
+CF4-0135,266.5109,-27.3144,570.0,10.0,CF4 (Vlos_err assumed),28.845,0.1,CF4 (D_mod_err assumed)
+CF4-0136,191.2454,83.0484,795.0,10.0,CF4 (Vlos_err assumed),28.84,0.1,CF4 (D_mod_err assumed)
+CF4-0137,263.995,-57.0662,630.0,10.0,CF4 (Vlos_err assumed),28.85,0.1,CF4 (D_mod_err assumed)
+CF4-0138,136.3023,-34.2557,275.0,10.0,CF4 (Vlos_err assumed),28.87,0.1,CF4 (D_mod_err assumed)
+CF4-0139,287.7075,21.467,654.0,10.0,CF4 (Vlos_err assumed),28.84,0.1,CF4 (D_mod_err assumed)
+CF4-0140,136.4807,-43.4662,688.0,10.0,CF4 (Vlos_err assumed),28.854,0.71,CF4
+CF4-0141,164.2847,84.0195,330.0,10.0,CF4 (Vlos_err assumed),28.894,0.41,CF4
+CF4-0142,131.2426,63.6249,373.0,10.0,CF4 (Vlos_err assumed),28.88,0.1,CF4 (D_mod_err assumed)
+CF4-0143,136.2626,78.0179,458.0,10.0,CF4 (Vlos_err assumed),28.89,0.1,CF4 (D_mod_err assumed)
+CF4-0144,107.2803,-45.993,259.0,10.0,CF4 (Vlos_err assumed),28.92,0.1,CF4 (D_mod_err assumed)
+CF4-0145,102.0255,59.7891,264.0,10.0,CF4 (Vlos_err assumed),28.944,0.221,CF4
+CF4-0146,234.3185,-16.8088,492.0,10.0,CF4 (Vlos_err assumed),28.95,0.1,CF4 (D_mod_err assumed)
+CF4-0147,235.1259,-14.2963,505.0,10.0,CF4 (Vlos_err assumed),28.96,0.1,CF4 (D_mod_err assumed)
+CF4-0148,324.1171,9.1724,588.0,10.0,CF4 (Vlos_err assumed),28.95,0.1,CF4 (D_mod_err assumed)
+CF4-0149,145.1531,-24.8122,534.0,10.0,CF4 (Vlos_err assumed),28.954,0.39,CF4
+CF4-0150,341.2957,-45.3852,830.0,10.0,CF4 (Vlos_err assumed),28.974,0.4,CF4
+CF4-0151,298.2838,84.7734,401.0,10.0,CF4 (Vlos_err assumed),29.01,0.1,CF4 (D_mod_err assumed)
+CF4-0152,100.5403,30.3564,801.0,10.0,CF4 (Vlos_err assumed),29.0,0.1,CF4 (D_mod_err assumed)
+CF4-0153,271.8061,-54.3069,574.0,10.0,CF4 (Vlos_err assumed),29.004,0.4,CF4
+CF4-0154,101.3258,23.9947,70.0,10.0,CF4 (Vlos_err assumed),29.04,0.1,CF4 (D_mod_err assumed)
+CF4-0155,130.5596,75.8326,533.0,10.0,CF4 (Vlos_err assumed),29.044,0.4,CF4
+CF4-0156,124.3433,65.7459,482.0,10.0,CF4 (Vlos_err assumed),29.02,0.1,CF4 (D_mod_err assumed)
+CF4-0157,217.705,0.0871,298.0,10.0,CF4 (Vlos_err assumed),29.07,0.1,CF4 (D_mod_err assumed)
+CF4-0158,223.3685,-27.4239,541.0,10.0,CF4 (Vlos_err assumed),29.08,0.1,CF4 (D_mod_err assumed)
+CF4-0159,55.9027,-80.6717,470.0,10.0,CF4 (Vlos_err assumed),29.06,0.1,CF4 (D_mod_err assumed)
+CF4-0160,325.1763,-35.8065,584.0,10.0,CF4 (Vlos_err assumed),29.124,0.4,CF4
+CF4-0161,281.2141,26.0988,720.0,10.0,CF4 (Vlos_err assumed),29.125,0.1,CF4 (D_mod_err assumed)
+CF4-0162,9.7287,-28.3688,435.0,10.0,CF4 (Vlos_err assumed),29.13,0.1,CF4 (D_mod_err assumed)
+CF4-0163,166.7163,-31.9506,366.0,10.0,CF4 (Vlos_err assumed),29.135,0.1,CF4 (D_mod_err assumed)
+CF4-0164,200.6191,-12.3003,368.0,10.0,CF4 (Vlos_err assumed),29.12,0.1,CF4 (D_mod_err assumed)
+CF4-0165,118.633,-19.2541,188.0,10.0,CF4 (Vlos_err assumed),29.12,0.1,CF4 (D_mod_err assumed)
+CF4-0166,156.3057,-29.1886,342.0,10.0,CF4 (Vlos_err assumed),29.14,0.1,CF4 (D_mod_err assumed)
+CF4-0167,247.5401,-38.503,657.0,10.0,CF4 (Vlos_err assumed),29.16,0.1,CF4 (D_mod_err assumed)
+CF4-0168,276.3391,19.1326,670.0,10.0,CF4 (Vlos_err assumed),29.15,0.1,CF4 (D_mod_err assumed)
+CF4-0169,315.6859,84.4217,413.0,10.0,CF4 (Vlos_err assumed),29.158,0.178,CF4
+CF4-0170,310.8305,16.6587,828.0,10.0,CF4 (Vlos_err assumed),29.16,0.1,CF4 (D_mod_err assumed)
+CF4-0171,278.043,17.9646,718.0,10.0,CF4 (Vlos_err assumed),29.15,0.1,CF4 (D_mod_err assumed)
+CF4-0172,100.5726,30.6409,26.0,10.0,CF4 (Vlos_err assumed),29.164,0.49,CF4
+CF4-0173,282.7932,-51.4272,515.0,10.0,CF4 (Vlos_err assumed),29.154,0.4,CF4
+CF4-0174,322.4635,-62.2404,574.0,10.0,CF4 (Vlos_err assumed),29.18,0.1,CF4 (D_mod_err assumed)
+CF4-0175,234.3388,-6.6215,731.0,10.0,CF4 (Vlos_err assumed),29.23,0.1,CF4 (D_mod_err assumed)
+CF4-0176,95.7222,11.6665,39.0,10.0,CF4 (Vlos_err assumed),29.215,0.1,CF4 (D_mod_err assumed)
+CF4-0177,121.0985,-22.2641,238.0,10.0,CF4 (Vlos_err assumed),29.23,0.1,CF4 (D_mod_err assumed)
+CF4-0178,140.4227,22.3461,106.0,10.0,CF4 (Vlos_err assumed),29.24,0.1,CF4 (D_mod_err assumed)
+CF4-0179,305.6931,43.4148,825.0,10.0,CF4 (Vlos_err assumed),29.26,0.1,CF4 (D_mod_err assumed)
+CF4-0180,43.686,-80.4343,545.0,10.0,CF4 (Vlos_err assumed),29.27,0.1,CF4 (D_mod_err assumed)
+CF4-0181,252.9614,-52.7451,744.0,10.0,CF4 (Vlos_err assumed),29.26,0.1,CF4 (D_mod_err assumed)
+CF4-0182,138.441,69.0539,132.0,10.0,CF4 (Vlos_err assumed),29.26,0.1,CF4 (D_mod_err assumed)
+CF4-0183,327.8675,-22.6504,739.0,10.0,CF4 (Vlos_err assumed),29.29,0.1,CF4 (D_mod_err assumed)
+CF4-0184,198.4197,86.4704,807.0,10.0,CF4 (Vlos_err assumed),29.324,0.4,CF4
+CF4-0185,144.0715,38.0803,664.0,10.0,CF4 (Vlos_err assumed),29.343,0.36,CF4
+CF4-0186,137.9885,-33.8406,388.0,10.0,CF4 (Vlos_err assumed),29.342,0.1,CF4 (D_mod_err assumed)
+CF4-0187,128.2632,69.6472,268.0,10.0,CF4 (Vlos_err assumed),29.36,0.1,CF4 (D_mod_err assumed)
+CF4-0188,212.9348,57.3307,531.0,10.0,CF4 (Vlos_err assumed),29.374,0.54,CF4
+CF4-0189,206.0143,9.7145,311.0,10.0,CF4 (Vlos_err assumed),29.38,0.1,CF4 (D_mod_err assumed)
+CF4-0190,228.6164,-9.4061,813.0,10.0,CF4 (Vlos_err assumed),29.374,0.73,CF4
+CF4-0191,151.9832,-28.5672,472.0,10.0,CF4 (Vlos_err assumed),29.38,0.1,CF4 (D_mod_err assumed)
+CF4-0192,139.0202,68.8895,485.0,10.0,CF4 (Vlos_err assumed),29.411,0.095,CF4
+CF4-0193,180.2946,53.1011,603.0,10.0,CF4 (Vlos_err assumed),29.414,0.5,CF4
+CF4-0194,208.951,14.4227,356.0,10.0,CF4 (Vlos_err assumed),29.39,0.1,CF4 (D_mod_err assumed)
+CF4-0195,140.3842,-17.4154,578.0,10.0,CF4 (Vlos_err assumed),29.393,0.14,CF4
+CF4-0196,164.1404,-38.8323,529.0,10.0,CF4 (Vlos_err assumed),29.42,0.1,CF4 (D_mod_err assumed)
+CF4-0197,207.0032,20.8989,343.0,10.0,CF4 (Vlos_err assumed),29.43,0.1,CF4 (D_mod_err assumed)
+CF4-0198,101.0491,56.4784,306.0,10.0,CF4 (Vlos_err assumed),29.424,0.39,CF4
+CF4-0199,87.9831,-38.3979,818.0,10.0,CF4 (Vlos_err assumed),29.46,0.1,CF4 (D_mod_err assumed)
+CF4-0200,104.8557,68.5416,469.0,10.0,CF4 (Vlos_err assumed),29.47,0.222,CF4
+CF4-0201,163.7307,80.9081,573.0,10.0,CF4 (Vlos_err assumed),29.46,0.1,CF4 (D_mod_err assumed)
+CF4-0202,346.3458,-54.2352,706.0,10.0,CF4 (Vlos_err assumed),29.47,0.1,CF4 (D_mod_err assumed)
+CF4-0203,216.3279,-45.3041,938.0,10.0,CF4 (Vlos_err assumed),29.494,0.4,CF4
+CF4-0204,203.1584,18.5479,276.0,10.0,CF4 (Vlos_err assumed),29.485,0.1,CF4 (D_mod_err assumed)
+CF4-0205,137.9255,74.8376,500.0,10.0,CF4 (Vlos_err assumed),29.505,0.1,CF4 (D_mod_err assumed)
+CF4-0206,114.0867,-21.244,305.0,10.0,CF4 (Vlos_err assumed),29.51,0.1,CF4 (D_mod_err assumed)
+CF4-0207,251.8167,83.2406,614.0,10.0,CF4 (Vlos_err assumed),29.529,0.286,CF4
+CF4-0208,209.2675,39.8327,174.0,10.0,CF4 (Vlos_err assumed),29.55,0.1,CF4 (D_mod_err assumed)
+CF4-0209,248.5728,8.5785,873.0,10.0,CF4 (Vlos_err assumed),29.53,0.1,CF4 (D_mod_err assumed)
+CF4-0210,173.4077,85.9973,758.0,10.0,CF4 (Vlos_err assumed),29.58,0.1,CF4 (D_mod_err assumed)
+CF4-0211,334.887,-32.8446,814.0,10.0,CF4 (Vlos_err assumed),29.574,0.39,CF4
+CF4-0212,105.3536,-18.8875,397.0,10.0,CF4 (Vlos_err assumed),29.58,0.1,CF4 (D_mod_err assumed)
+CF4-0213,357.7781,-69.4864,691.0,10.0,CF4 (Vlos_err assumed),29.58,0.1,CF4 (D_mod_err assumed)
+CF4-0214,52.8241,-6.4205,279.0,10.0,CF4 (Vlos_err assumed),29.57,0.1,CF4 (D_mod_err assumed)
+CF4-0215,138.6172,-45.7054,657.0,10.0,CF4 (Vlos_err assumed),29.568,0.97,CF4
+CF4-0216,330.332,-29.2712,877.0,10.0,CF4 (Vlos_err assumed),29.6,0.1,CF4 (D_mod_err assumed)
+CF4-0217,197.2523,37.2915,398.0,10.0,CF4 (Vlos_err assumed),29.59,0.1,CF4 (D_mod_err assumed)
+CF4-0218,140.9035,47.1224,340.0,10.0,CF4 (Vlos_err assumed),29.6,0.1,CF4 (D_mod_err assumed)
+CF4-0219,145.086,-19.1927,651.0,10.0,CF4 (Vlos_err assumed),29.615,0.148,CF4
+CF4-0220,250.2586,10.9296,761.0,10.0,CF4 (Vlos_err assumed),29.62,0.1,CF4 (D_mod_err assumed)
+CF4-0221,261.2809,-51.5385,640.0,10.0,CF4 (Vlos_err assumed),29.634,0.4,CF4
+CF4-0222,24.834,-79.7884,726.0,10.0,CF4 (Vlos_err assumed),29.65,0.1,CF4 (D_mod_err assumed)
+CF4-0223,133.8285,-51.1619,615.0,10.0,CF4 (Vlos_err assumed),29.68,0.1,CF4 (D_mod_err assumed)
+CF4-0224,137.2321,58.9793,416.0,10.0,CF4 (Vlos_err assumed),29.66,0.1,CF4 (D_mod_err assumed)
+CF4-0225,207.6403,37.5996,483.0,10.0,CF4 (Vlos_err assumed),29.68,0.1,CF4 (D_mod_err assumed)
+CF4-0226,140.0335,40.8078,348.0,10.0,CF4 (Vlos_err assumed),29.69,0.1,CF4 (D_mod_err assumed)
+CF4-0227,106.771,-19.311,424.0,10.0,CF4 (Vlos_err assumed),29.73,0.1,CF4 (D_mod_err assumed)
+CF4-0228,144.3898,-31.5291,592.0,10.0,CF4 (Vlos_err assumed),29.723,0.17,CF4
+CF4-0229,359.388,-71.3656,701.0,10.0,CF4 (Vlos_err assumed),29.72,0.1,CF4 (D_mod_err assumed)
+CF4-0230,131.5244,-61.5353,627.0,10.0,CF4 (Vlos_err assumed),29.72,0.1,CF4 (D_mod_err assumed)
+CF4-0231,239.4676,-23.3638,787.0,10.0,CF4 (Vlos_err assumed),29.73,0.1,CF4 (D_mod_err assumed)
+CF4-0232,112.3102,-22.3207,335.0,10.0,CF4 (Vlos_err assumed),29.73,0.1,CF4 (D_mod_err assumed)
+CF4-0233,240.7838,-23.1381,756.0,10.0,CF4 (Vlos_err assumed),29.72,0.1,CF4 (D_mod_err assumed)
+CF4-0234,129.7657,72.1513,553.0,10.0,CF4 (Vlos_err assumed),29.74,0.1,CF4 (D_mod_err assumed)
+CF4-0235,215.4711,-17.9267,767.0,10.0,CF4 (Vlos_err assumed),29.744,0.55,CF4
+CF4-0236,190.4552,38.7611,436.0,10.0,CF4 (Vlos_err assumed),29.749,0.265,CF4
+CF4-0237,303.9015,50.7612,824.0,10.0,CF4 (Vlos_err assumed),29.76,0.1,CF4 (D_mod_err assumed)
+CF4-0238,106.062,74.2704,495.0,10.0,CF4 (Vlos_err assumed),29.772,0.279,CF4
+CF4-0239,58.6046,-86.0751,1558.0,10.0,CF4 (Vlos_err assumed),29.774,0.41,CF4
+CF4-0240,353.8198,-70.8785,667.0,10.0,CF4 (Vlos_err assumed),29.774,0.39,CF4
+CF4-0241,167.1373,29.3492,450.0,10.0,CF4 (Vlos_err assumed),29.78,0.1,CF4 (D_mod_err assumed)
+CF4-0242,296.1753,65.8443,835.0,10.0,CF4 (Vlos_err assumed),29.772,0.066,CF4
+CF4-0243,248.9711,76.0833,876.0,10.0,CF4 (Vlos_err assumed),29.764,0.331,CF4
+CF4-0244,148.3145,56.2518,699.0,10.0,CF4 (Vlos_err assumed),29.804,0.4,CF4
+CF4-0245,208.7118,44.5401,548.0,10.0,CF4 (Vlos_err assumed),29.804,0.39,CF4
+CF4-0246,207.3589,41.7641,498.0,10.0,CF4 (Vlos_err assumed),29.79,0.1,CF4 (D_mod_err assumed)
+CF4-0247,236.011,-33.0527,813.0,10.0,CF4 (Vlos_err assumed),29.8,0.1,CF4 (D_mod_err assumed)
+CF4-0248,270.4613,76.7855,1298.0,10.0,CF4 (Vlos_err assumed),29.79,0.1,CF4 (D_mod_err assumed)
+CF4-0249,261.9235,13.6357,894.0,10.0,CF4 (Vlos_err assumed),29.824,0.41,CF4
+CF4-0250,249.5607,-19.4175,824.0,10.0,CF4 (Vlos_err assumed),29.81,0.1,CF4 (D_mod_err assumed)
+CF4-0251,291.2152,64.083,1105.0,10.0,CF4 (Vlos_err assumed),29.82,0.1,CF4 (D_mod_err assumed)
+CF4-0252,247.6289,34.018,627.0,10.0,CF4 (Vlos_err assumed),29.81,0.1,CF4 (D_mod_err assumed)
+CF4-0253,218.4607,-52.7084,1510.0,10.0,CF4 (Vlos_err assumed),29.834,0.41,CF4
+CF4-0254,356.2291,78.2279,1006.0,10.0,CF4 (Vlos_err assumed),29.854,0.56,CF4
+CF4-0255,226.993,-35.0222,741.0,10.0,CF4 (Vlos_err assumed),29.854,0.39,CF4
+CF4-0256,142.7719,84.2235,633.0,10.0,CF4 (Vlos_err assumed),29.833,0.15,CF4
+CF4-0257,139.3185,76.6713,679.0,10.0,CF4 (Vlos_err assumed),29.84,0.1,CF4 (D_mod_err assumed)
+CF4-0258,354.4073,-63.7976,1064.0,10.0,CF4 (Vlos_err assumed),29.864,0.39,CF4
+CF4-0259,212.5838,16.622,351.0,10.0,CF4 (Vlos_err assumed),29.86,0.1,CF4 (D_mod_err assumed)
+CF4-0260,233.5624,-38.5519,1054.0,10.0,CF4 (Vlos_err assumed),29.864,0.41,CF4
+CF4-0261,131.1285,-6.3802,664.0,10.0,CF4 (Vlos_err assumed),29.874,0.59,CF4
+CF4-0262,298.558,73.0332,1142.0,10.0,CF4 (Vlos_err assumed),29.87,0.1,CF4 (D_mod_err assumed)
+CF4-0263,247.5341,-57.076,818.0,10.0,CF4 (Vlos_err assumed),29.864,0.4,CF4
+CF4-0264,214.7249,36.94,335.0,10.0,CF4 (Vlos_err assumed),29.86,0.1,CF4 (D_mod_err assumed)
+CF4-0265,297.1305,53.8487,1105.0,10.0,CF4 (Vlos_err assumed),29.9,0.1,CF4 (D_mod_err assumed)
+CF4-0266,153.846,82.6625,838.0,10.0,CF4 (Vlos_err assumed),29.9,0.1,CF4 (D_mod_err assumed)
+CF4-0267,125.4318,63.1311,443.0,10.0,CF4 (Vlos_err assumed),29.88,0.1,CF4 (D_mod_err assumed)
+CF4-0268,251.6865,-46.9843,1495.0,10.0,CF4 (Vlos_err assumed),29.899,0.5,CF4
+CF4-0269,247.7627,36.7856,681.0,10.0,CF4 (Vlos_err assumed),29.903,0.089,CF4
+CF4-0270,179.1472,35.2129,396.0,10.0,CF4 (Vlos_err assumed),29.92,0.1,CF4 (D_mod_err assumed)
+CF4-0271,210.0399,61.2548,580.0,10.0,CF4 (Vlos_err assumed),29.91,0.1,CF4 (D_mod_err assumed)
+CF4-0272,226.5555,-34.134,832.0,10.0,CF4 (Vlos_err assumed),29.94,0.1,CF4 (D_mod_err assumed)
+CF4-0273,84.9432,79.5364,735.0,10.0,CF4 (Vlos_err assumed),29.944,0.72,CF4
+CF4-0274,111.5289,82.0987,842.0,10.0,CF4 (Vlos_err assumed),29.94,0.1,CF4 (D_mod_err assumed)
+CF4-0275,321.9163,67.2008,963.0,10.0,CF4 (Vlos_err assumed),29.924,0.73,CF4
+CF4-0276,135.5852,14.7641,1158.0,10.0,CF4 (Vlos_err assumed),29.924,0.41,CF4
+CF4-0277,247.5236,35.7661,446.0,10.0,CF4 (Vlos_err assumed),29.94,0.1,CF4 (D_mod_err assumed)
+CF4-0278,146.8215,-55.4912,2324.0,10.0,CF4 (Vlos_err assumed),29.934,0.79,CF4
+CF4-0279,227.1676,63.581,968.0,10.0,CF4 (Vlos_err assumed),29.954,0.54,CF4
+CF4-0280,145.6851,64.2876,961.0,10.0,CF4 (Vlos_err assumed),29.954,0.41,CF4
+CF4-0281,193.0463,-37.5583,859.0,10.0,CF4 (Vlos_err assumed),29.964,0.4,CF4
+CF4-0282,207.6196,-47.816,1298.0,10.0,CF4 (Vlos_err assumed),29.984,0.4,CF4
+CF4-0283,251.0575,71.1926,810.0,10.0,CF4 (Vlos_err assumed),29.989,0.29,CF4
+CF4-0284,194.0884,49.5123,535.0,10.0,CF4 (Vlos_err assumed),29.99,0.1,CF4 (D_mod_err assumed)
+CF4-0285,350.3244,-54.8685,879.0,10.0,CF4 (Vlos_err assumed),30.004,0.39,CF4
+CF4-0286,284.9838,12.7032,1068.0,10.0,CF4 (Vlos_err assumed),29.994,0.4,CF4
+CF4-0287,177.3726,17.4752,398.0,10.0,CF4 (Vlos_err assumed),29.99,0.1,CF4 (D_mod_err assumed)
+CF4-0288,138.2566,60.0389,696.0,10.0,CF4 (Vlos_err assumed),30.003,0.28,CF4
+CF4-0289,179.2338,26.1731,364.0,10.0,CF4 (Vlos_err assumed),30.03,0.1,CF4 (D_mod_err assumed)
+CF4-0290,199.3857,53.4002,498.0,10.0,CF4 (Vlos_err assumed),30.034,0.73,CF4
+CF4-0291,144.0504,-21.6264,609.0,10.0,CF4 (Vlos_err assumed),30.053,0.18,CF4
+CF4-0292,246.077,49.4385,710.0,10.0,CF4 (Vlos_err assumed),30.04,0.1,CF4 (D_mod_err assumed)
+CF4-0293,105.8375,-34.564,796.0,10.0,CF4 (Vlos_err assumed),30.034,0.78,CF4
+CF4-0294,177.8067,23.9349,353.0,10.0,CF4 (Vlos_err assumed),30.05,0.1,CF4 (D_mod_err assumed)
+CF4-0295,217.0311,-10.5136,746.0,10.0,CF4 (Vlos_err assumed),30.034,0.4,CF4
+CF4-0296,286.1186,42.1225,1114.0,10.0,CF4 (Vlos_err assumed),30.06,0.1,CF4 (D_mod_err assumed)
+CF4-0297,297.8072,56.961,1039.0,10.0,CF4 (Vlos_err assumed),30.064,0.5,CF4
+CF4-0298,170.0033,52.3109,629.0,10.0,CF4 (Vlos_err assumed),30.074,0.4,CF4
+CF4-0299,228.3688,47.9425,544.0,10.0,CF4 (Vlos_err assumed),30.06,0.1,CF4 (D_mod_err assumed)
+CF4-0300,203.0462,59.1782,454.0,10.0,CF4 (Vlos_err assumed),30.06,0.1,CF4 (D_mod_err assumed)
+CF4-0301,260.2869,-12.6993,972.0,10.0,CF4 (Vlos_err assumed),30.064,0.4,CF4
+CF4-0302,251.9007,16.6532,797.0,10.0,CF4 (Vlos_err assumed),30.063,0.187,CF4
+CF4-0303,214.5571,62.2599,378.0,10.0,CF4 (Vlos_err assumed),30.07,0.1,CF4 (D_mod_err assumed)
+CF4-0304,199.9071,56.1639,267.0,10.0,CF4 (Vlos_err assumed),30.09,0.1,CF4 (D_mod_err assumed)
+CF4-0305,331.5154,-25.3967,894.0,10.0,CF4 (Vlos_err assumed),30.105,0.183,CF4
+CF4-0306,75.686,58.7259,578.0,10.0,CF4 (Vlos_err assumed),30.11,0.1,CF4 (D_mod_err assumed)
+CF4-0307,135.1065,-16.3774,703.0,10.0,CF4 (Vlos_err assumed),30.124,0.73,CF4
+CF4-0308,268.6078,81.9783,1180.0,10.0,CF4 (Vlos_err assumed),30.13,0.1,CF4 (D_mod_err assumed)
+CF4-0309,268.3327,-19.3957,1145.0,10.0,CF4 (Vlos_err assumed),30.134,0.39,CF4
+CF4-0310,197.3574,-55.4794,1624.0,10.0,CF4 (Vlos_err assumed),30.144,0.5,CF4
+CF4-0311,130.2307,75.7188,607.0,10.0,CF4 (Vlos_err assumed),30.15,0.1,CF4 (D_mod_err assumed)
+CF4-0312,333.2766,-23.0966,1185.0,10.0,CF4 (Vlos_err assumed),30.153,0.23,CF4
+CF4-0313,144.0041,-17.5449,626.0,10.0,CF4 (Vlos_err assumed),30.144,0.4,CF4
+CF4-0314,145.0888,-22.9959,597.0,10.0,CF4 (Vlos_err assumed),30.144,0.4,CF4
+CF4-0315,233.7227,57.416,762.0,10.0,CF4 (Vlos_err assumed),30.167,0.045,CF4
+CF4-0316,32.7123,-14.7874,1542.0,10.0,CF4 (Vlos_err assumed),30.164,0.71,CF4
+CF4-0317,218.5916,-42.3125,880.0,10.0,CF4 (Vlos_err assumed),30.194,0.4,CF4
+CF4-0318,59.9939,41.812,871.0,10.0,CF4 (Vlos_err assumed),30.184,0.68,CF4
+CF4-0319,241.4587,-36.13,1024.0,10.0,CF4 (Vlos_err assumed),30.189,0.21,CF4
+CF4-0320,344.1623,-44.8185,866.0,10.0,CF4 (Vlos_err assumed),30.194,0.4,CF4
+CF4-0321,107.2542,31.2749,1278.0,10.0,CF4 (Vlos_err assumed),30.194,0.5,CF4
+CF4-0322,233.5517,-50.815,1571.0,10.0,CF4 (Vlos_err assumed),30.214,0.4,CF4
+CF4-0323,268.7877,-36.2522,1256.0,10.0,CF4 (Vlos_err assumed),30.204,0.4,CF4
+CF4-0324,102.1907,42.3659,423.0,10.0,CF4 (Vlos_err assumed),30.21,0.1,CF4 (D_mod_err assumed)
+CF4-0325,150.435,-29.7085,1463.0,10.0,CF4 (Vlos_err assumed),30.204,0.8,CF4
+CF4-0326,158.0728,-35.5207,1241.0,10.0,CF4 (Vlos_err assumed),30.214,0.41,CF4
+CF4-0327,356.6571,62.6158,1273.0,10.0,CF4 (Vlos_err assumed),30.224,0.5,CF4
+CF4-0328,134.2438,-61.4216,1136.0,10.0,CF4 (Vlos_err assumed),30.254,0.39,CF4
+CF4-0329,167.8615,63.188,756.0,10.0,CF4 (Vlos_err assumed),30.274,0.4,CF4
+CF4-0330,47.6212,80.0514,855.0,10.0,CF4 (Vlos_err assumed),30.264,0.64,CF4
+CF4-0331,172.9466,21.7783,428.0,10.0,CF4 (Vlos_err assumed),30.265,0.1,CF4 (D_mod_err assumed)
+CF4-0332,304.6426,65.6247,649.0,10.0,CF4 (Vlos_err assumed),30.264,0.62,CF4
+CF4-0333,329.7533,-9.4657,1532.0,10.0,CF4 (Vlos_err assumed),30.274,0.4,CF4
+CF4-0334,228.7749,42.9868,546.0,10.0,CF4 (Vlos_err assumed),30.26,0.1,CF4 (D_mod_err assumed)
+CF4-0335,296.4247,62.1865,1065.0,10.0,CF4 (Vlos_err assumed),30.294,0.39,CF4
+CF4-0336,169.0972,34.2907,547.0,10.0,CF4 (Vlos_err assumed),30.294,0.39,CF4
+CF4-0337,136.3555,63.8496,781.0,10.0,CF4 (Vlos_err assumed),30.284,0.4,CF4
+CF4-0338,248.3104,-48.7049,865.0,10.0,CF4 (Vlos_err assumed),30.284,0.4,CF4
+CF4-0339,100.5709,44.9717,430.0,10.0,CF4 (Vlos_err assumed),30.284,0.4,CF4
+CF4-0340,320.9117,72.297,1156.0,10.0,CF4 (Vlos_err assumed),30.294,0.41,CF4
+CF4-0341,189.74,78.1128,617.0,10.0,CF4 (Vlos_err assumed),30.284,0.62,CF4
+CF4-0342,241.3966,64.2924,807.0,10.0,CF4 (Vlos_err assumed),30.279,0.167,CF4
+CF4-0343,147.0149,63.755,744.0,10.0,CF4 (Vlos_err assumed),30.294,0.41,CF4
+CF4-0344,132.36,-68.8341,1123.0,10.0,CF4 (Vlos_err assumed),30.304,0.4,CF4
+CF4-0345,287.9747,64.2795,1502.0,10.0,CF4 (Vlos_err assumed),30.32,0.1,CF4 (D_mod_err assumed)
+CF4-0346,172.6556,85.0221,1173.0,10.0,CF4 (Vlos_err assumed),30.324,0.39,CF4
+CF4-0347,110.2758,-70.8578,1685.0,10.0,CF4 (Vlos_err assumed),30.324,0.39,CF4
+CF4-0348,304.6299,50.802,941.0,10.0,CF4 (Vlos_err assumed),30.313,0.16,CF4
+CF4-0349,317.9952,69.4361,896.0,10.0,CF4 (Vlos_err assumed),30.334,0.67,CF4
+CF4-0350,245.8171,2.602,1004.0,10.0,CF4 (Vlos_err assumed),30.334,0.5,CF4
+CF4-0351,305.2119,54.3227,1069.0,10.0,CF4 (Vlos_err assumed),30.334,0.4,CF4
+CF4-0352,141.607,-47.352,819.0,10.0,CF4 (Vlos_err assumed),30.355,0.244,CF4
+CF4-0353,257.1736,-48.0686,1094.0,10.0,CF4 (Vlos_err assumed),30.354,0.4,CF4
+CF4-0354,319.2639,16.7057,1193.0,10.0,CF4 (Vlos_err assumed),30.354,0.4,CF4
+CF4-0355,169.501,33.9915,536.0,10.0,CF4 (Vlos_err assumed),30.356,0.279,CF4
+CF4-0356,321.4424,15.0269,1155.0,10.0,CF4 (Vlos_err assumed),30.353,0.23,CF4
+CF4-0357,171.2186,54.8288,667.0,10.0,CF4 (Vlos_err assumed),30.384,0.39,CF4
+CF4-0358,298.1653,64.773,1352.0,10.0,CF4 (Vlos_err assumed),30.374,0.51,CF4
+CF4-0359,294.4034,-8.019,1330.0,10.0,CF4 (Vlos_err assumed),30.374,0.5,CF4
+CF4-0360,93.6977,-20.7362,822.0,10.0,CF4 (Vlos_err assumed),30.383,0.17,CF4
+CF4-0361,96.2224,-26.9345,866.0,10.0,CF4 (Vlos_err assumed),30.391,0.199,CF4
+CF4-0362,104.8473,-29.5801,296.0,10.0,CF4 (Vlos_err assumed),30.394,0.5,CF4
+CF4-0363,272.9401,33.3875,1162.0,10.0,CF4 (Vlos_err assumed),30.414,0.39,CF4
+CF4-0364,175.9802,59.3418,713.0,10.0,CF4 (Vlos_err assumed),30.414,0.39,CF4
+CF4-0365,319.4284,27.5584,1219.0,10.0,CF4 (Vlos_err assumed),30.42,0.1,CF4 (D_mod_err assumed)
+CF4-0366,262.1013,20.2932,942.0,10.0,CF4 (Vlos_err assumed),30.423,0.25,CF4
+CF4-0367,110.1037,42.157,448.0,10.0,CF4 (Vlos_err assumed),30.434,0.5,CF4
+CF4-0368,221.6349,54.819,754.0,10.0,CF4 (Vlos_err assumed),30.438,0.45,CF4
+CF4-0369,292.727,62.6263,1392.0,10.0,CF4 (Vlos_err assumed),30.446,0.312,CF4
+CF4-0370,170.6649,74.1785,924.0,10.0,CF4 (Vlos_err assumed),30.455,0.164,CF4
+CF4-0371,96.1321,83.485,886.0,10.0,CF4 (Vlos_err assumed),30.454,0.75,CF4
+CF4-0372,98.1753,-28.3601,840.0,10.0,CF4 (Vlos_err assumed),30.444,0.5,CF4
+CF4-0373,267.0834,-32.1029,1348.0,10.0,CF4 (Vlos_err assumed),30.464,0.76,CF4
+CF4-0374,193.8026,78.0439,738.0,10.0,CF4 (Vlos_err assumed),30.474,0.4,CF4
+CF4-0375,239.4557,-27.4295,883.0,10.0,CF4 (Vlos_err assumed),30.474,0.39,CF4
+CF4-0376,255.5323,52.8297,874.0,10.0,CF4 (Vlos_err assumed),30.484,0.39,CF4
+CF4-0377,305.6459,67.1298,730.0,10.0,CF4 (Vlos_err assumed),30.486,0.246,CF4
+CF4-0378,159.6492,34.2353,1080.0,10.0,CF4 (Vlos_err assumed),30.493,0.28,CF4
+CF4-0379,309.4337,26.4631,1456.0,10.0,CF4 (Vlos_err assumed),30.484,0.39,CF4
+CF4-0380,268.6223,30.2207,1043.0,10.0,CF4 (Vlos_err assumed),30.494,0.39,CF4
+CF4-0381,106.4392,-45.1797,964.0,10.0,CF4 (Vlos_err assumed),30.5,0.132,CF4
+CF4-0382,150.8871,-31.6959,696.0,10.0,CF4 (Vlos_err assumed),30.524,0.4,CF4
+CF4-0383,174.1234,33.0573,540.0,10.0,CF4 (Vlos_err assumed),30.524,0.39,CF4
+CF4-0384,109.8072,-49.6371,1135.0,10.0,CF4 (Vlos_err assumed),30.524,0.67,CF4
+CF4-0385,339.6525,63.568,806.0,10.0,CF4 (Vlos_err assumed),30.523,0.3,CF4
+CF4-0386,148.6359,-31.8656,1730.0,10.0,CF4 (Vlos_err assumed),30.524,0.63,CF4
+CF4-0387,97.0106,-6.1709,1104.0,10.0,CF4 (Vlos_err assumed),30.524,0.41,CF4
+CF4-0388,322.8918,63.6184,1046.0,10.0,CF4 (Vlos_err assumed),30.524,0.55,CF4
+CF4-0389,141.0647,20.9707,1090.0,10.0,CF4 (Vlos_err assumed),30.544,0.39,CF4
+CF4-0390,184.7698,55.8713,1169.0,10.0,CF4 (Vlos_err assumed),30.534,0.4,CF4
+CF4-0391,202.0956,65.5474,684.0,10.0,CF4 (Vlos_err assumed),30.543,0.231,CF4
+CF4-0392,135.8337,12.8616,1382.0,10.0,CF4 (Vlos_err assumed),30.544,0.66,CF4
+CF4-0393,275.8717,62.9758,1229.0,10.0,CF4 (Vlos_err assumed),30.534,0.49,CF4
+CF4-0394,264.014,-10.5806,1119.0,10.0,CF4 (Vlos_err assumed),30.554,0.4,CF4
+CF4-0395,297.5995,65.8281,1149.0,10.0,CF4 (Vlos_err assumed),30.569,0.099,CF4
+CF4-0396,328.4882,-14.0423,1080.0,10.0,CF4 (Vlos_err assumed),30.574,0.39,CF4
+CF4-0397,184.7773,63.1838,618.0,10.0,CF4 (Vlos_err assumed),30.574,0.5,CF4
+CF4-0398,268.8127,-38.986,1194.0,10.0,CF4 (Vlos_err assumed),30.594,0.56,CF4
+CF4-0399,183.1855,40.7366,599.0,10.0,CF4 (Vlos_err assumed),30.594,0.5,CF4
+CF4-0400,299.0136,51.3012,1196.0,10.0,CF4 (Vlos_err assumed),30.595,0.108,CF4
+CF4-0401,295.1863,88.3663,1147.0,10.0,CF4 (Vlos_err assumed),30.606,0.256,CF4
+CF4-0402,155.379,64.8789,866.0,10.0,CF4 (Vlos_err assumed),30.604,0.4,CF4
+CF4-0403,178.3351,55.6378,592.0,10.0,CF4 (Vlos_err assumed),30.598,0.54,CF4
+CF4-0404,224.929,-9.7039,746.0,10.0,CF4 (Vlos_err assumed),30.614,0.5,CF4
+CF4-0405,262.7222,-14.2708,1118.0,10.0,CF4 (Vlos_err assumed),30.613,0.2,CF4
+CF4-0406,171.9901,-51.8571,1191.0,10.0,CF4 (Vlos_err assumed),30.634,0.286,CF4
+CF4-0407,190.2635,77.2053,619.0,10.0,CF4 (Vlos_err assumed),30.634,0.52,CF4
+CF4-0408,291.7468,66.2751,910.0,10.0,CF4 (Vlos_err assumed),30.644,0.65,CF4
+CF4-0409,262.5927,16.73,1106.0,10.0,CF4 (Vlos_err assumed),30.663,0.32,CF4
+CF4-0410,286.367,-39.2449,1392.0,10.0,CF4 (Vlos_err assumed),30.674,0.39,CF4
+CF4-0411,353.233,58.3195,1574.0,10.0,CF4 (Vlos_err assumed),30.664,0.69,CF4
+CF4-0412,112.2617,-57.3902,1344.0,10.0,CF4 (Vlos_err assumed),30.674,0.72,CF4
+CF4-0413,309.9705,38.559,1336.0,10.0,CF4 (Vlos_err assumed),30.664,0.39,CF4
+CF4-0414,176.0629,-51.1753,1506.0,10.0,CF4 (Vlos_err assumed),30.704,0.41,CF4
+CF4-0415,263.6372,-51.1988,1047.0,10.0,CF4 (Vlos_err assumed),30.704,0.4,CF4
+CF4-0416,142.6457,15.5197,890.0,10.0,CF4 (Vlos_err assumed),30.704,0.4,CF4
+CF4-0417,95.8644,-9.0273,1078.0,10.0,CF4 (Vlos_err assumed),30.694,0.41,CF4
+CF4-0418,193.541,-48.5182,1242.0,10.0,CF4 (Vlos_err assumed),30.714,0.4,CF4
+CF4-0419,148.7759,71.6177,896.0,10.0,CF4 (Vlos_err assumed),30.714,0.101,CF4
+CF4-0420,300.843,60.1352,1575.0,10.0,CF4 (Vlos_err assumed),30.713,0.19,CF4
+CF4-0421,82.1322,-59.2415,2255.0,10.0,CF4 (Vlos_err assumed),30.714,0.41,CF4
+CF4-0422,73.9969,-16.6558,936.0,10.0,CF4 (Vlos_err assumed),30.714,0.5,CF4
+CF4-0423,174.8117,82.6147,1252.0,10.0,CF4 (Vlos_err assumed),30.734,0.52,CF4
+CF4-0424,263.9579,21.5274,1039.0,10.0,CF4 (Vlos_err assumed),30.724,0.41,CF4
+CF4-0425,239.3823,57.2636,1161.0,10.0,CF4 (Vlos_err assumed),30.724,0.5,CF4
+CF4-0426,295.2285,58.84,1009.0,10.0,CF4 (Vlos_err assumed),30.723,0.2,CF4
+CF4-0427,153.9364,51.84,939.0,10.0,CF4 (Vlos_err assumed),30.724,0.5,CF4
+CF4-0428,63.6368,-30.9018,1112.0,10.0,CF4 (Vlos_err assumed),30.744,0.5,CF4
+CF4-0429,295.0118,67.6225,1620.0,10.0,CF4 (Vlos_err assumed),30.744,0.59,CF4
+CF4-0430,268.2131,-53.4145,1053.0,10.0,CF4 (Vlos_err assumed),30.764,0.39,CF4
+CF4-0431,274.9174,-34.3164,1363.0,10.0,CF4 (Vlos_err assumed),30.754,0.39,CF4
+CF4-0432,315.7791,24.0977,1048.0,10.0,CF4 (Vlos_err assumed),30.754,0.39,CF4
+CF4-0433,101.2627,-42.8285,1291.0,10.0,CF4 (Vlos_err assumed),30.754,0.74,CF4
+CF4-0434,199.5594,-30.015,768.0,10.0,CF4 (Vlos_err assumed),30.797,0.325,CF4
+CF4-0435,301.9451,68.1802,648.0,10.0,CF4 (Vlos_err assumed),30.794,0.39,CF4
+CF4-0436,316.9254,27.4316,1390.0,10.0,CF4 (Vlos_err assumed),30.794,0.39,CF4
+CF4-0437,288.5212,64.6796,1692.0,10.0,CF4 (Vlos_err assumed),30.794,0.39,CF4
+CF4-0438,78.6906,10.6319,818.0,10.0,CF4 (Vlos_err assumed),30.804,0.4,CF4
+CF4-0439,94.4399,81.8791,830.0,10.0,CF4 (Vlos_err assumed),30.814,0.39,CF4
+CF4-0440,239.0864,-50.4154,1044.0,10.0,CF4 (Vlos_err assumed),30.814,0.4,CF4
+CF4-0441,306.8367,45.4259,750.0,10.0,CF4 (Vlos_err assumed),30.804,0.5,CF4
+CF4-0442,305.7504,13.2186,1362.0,10.0,CF4 (Vlos_err assumed),30.824,0.4,CF4
+CF4-0443,301.9559,57.0038,1437.0,10.0,CF4 (Vlos_err assumed),30.823,0.265,CF4
+CF4-0444,220.6221,83.3703,1019.0,10.0,CF4 (Vlos_err assumed),30.824,0.5,CF4
+CF4-0445,293.0512,64.927,1685.0,10.0,CF4 (Vlos_err assumed),30.826,0.155,CF4
+CF4-0446,240.6969,-28.9941,1270.0,10.0,CF4 (Vlos_err assumed),30.824,0.41,CF4
+CF4-0447,148.3956,-28.4293,1543.0,10.0,CF4 (Vlos_err assumed),30.824,0.39,CF4
+CF4-0448,241.0475,-30.6895,1322.0,10.0,CF4 (Vlos_err assumed),30.834,0.4,CF4
+CF4-0449,76.8149,66.192,700.0,10.0,CF4 (Vlos_err assumed),30.834,0.76,CF4
+CF4-0450,286.8234,82.5406,948.0,10.0,CF4 (Vlos_err assumed),30.834,0.5,CF4
+CF4-0451,185.2648,78.6533,760.0,10.0,CF4 (Vlos_err assumed),30.844,0.4,CF4
+CF4-0452,1.6416,-64.2376,1285.0,10.0,CF4 (Vlos_err assumed),30.844,0.4,CF4
+CF4-0453,129.8483,32.2564,1610.0,10.0,CF4 (Vlos_err assumed),30.844,0.5,CF4
+CF4-0454,308.8328,56.865,1191.0,10.0,CF4 (Vlos_err assumed),30.864,0.47,CF4
+CF4-0455,265.5151,58.1449,1079.0,10.0,CF4 (Vlos_err assumed),30.864,0.41,CF4
+CF4-0456,166.9376,44.1535,566.0,10.0,CF4 (Vlos_err assumed),30.869,0.15,CF4
+CF4-0457,215.2598,58.9508,1303.0,10.0,CF4 (Vlos_err assumed),30.864,0.4,CF4
+CF4-0458,221.6114,61.8372,1138.0,10.0,CF4 (Vlos_err assumed),30.864,0.64,CF4
+CF4-0459,357.3355,59.2167,1364.0,10.0,CF4 (Vlos_err assumed),30.884,0.39,CF4
+CF4-0460,91.8865,51.6815,758.0,10.0,CF4 (Vlos_err assumed),30.876,0.109,CF4
+CF4-0461,284.0283,-13.9265,1474.0,10.0,CF4 (Vlos_err assumed),30.894,0.39,CF4
+CF4-0462,277.9487,63.5881,1316.0,10.0,CF4 (Vlos_err assumed),30.894,0.6,CF4
+CF4-0463,270.6213,-36.5543,1014.0,10.0,CF4 (Vlos_err assumed),30.894,0.55,CF4
+CF4-0464,323.4405,4.3117,1448.0,10.0,CF4 (Vlos_err assumed),30.894,0.43,CF4
+CF4-0465,299.4049,62.399,1588.0,10.0,CF4 (Vlos_err assumed),30.891,0.227,CF4
+CF4-0466,155.1863,44.6654,1350.0,10.0,CF4 (Vlos_err assumed),30.913,0.27,CF4
+CF4-0467,116.9934,-33.6715,2169.0,10.0,CF4 (Vlos_err assumed),30.904,0.75,CF4
+CF4-0468,235.4423,-32.4069,1248.0,10.0,CF4 (Vlos_err assumed),30.914,0.4,CF4
+CF4-0469,156.1974,52.694,1425.0,10.0,CF4 (Vlos_err assumed),30.914,0.5,CF4
+CF4-0470,329.0483,40.6837,1456.0,10.0,CF4 (Vlos_err assumed),30.904,0.76,CF4
+CF4-0471,173.0324,80.0794,1076.0,10.0,CF4 (Vlos_err assumed),30.913,0.18,CF4
+CF4-0472,145.6549,80.8311,802.0,10.0,CF4 (Vlos_err assumed),30.924,0.39,CF4
+CF4-0473,252.8398,67.2216,951.0,10.0,CF4 (Vlos_err assumed),30.924,0.39,CF4
+CF4-0474,157.5574,-51.1263,1560.0,10.0,CF4 (Vlos_err assumed),30.924,0.4,CF4
+CF4-0475,163.3361,76.762,1071.0,10.0,CF4 (Vlos_err assumed),30.944,0.5,CF4
+CF4-0476,247.7828,79.6009,755.0,10.0,CF4 (Vlos_err assumed),30.944,0.71,CF4
+CF4-0477,104.6226,-42.9547,1774.0,10.0,CF4 (Vlos_err assumed),30.934,0.5,CF4
+CF4-0478,275.5334,16.4174,964.0,10.0,CF4 (Vlos_err assumed),30.944,0.41,CF4
+CF4-0479,192.8069,75.0614,1785.0,10.0,CF4 (Vlos_err assumed),30.964,0.41,CF4
+CF4-0480,211.0233,79.634,549.0,10.0,CF4 (Vlos_err assumed),30.964,0.49,CF4
+CF4-0481,241.1011,-33.1857,1301.0,10.0,CF4 (Vlos_err assumed),30.964,0.4,CF4
+CF4-0482,294.397,54.6192,1020.0,10.0,CF4 (Vlos_err assumed),30.98,0.221,CF4
+CF4-0483,214.734,-9.4175,787.0,10.0,CF4 (Vlos_err assumed),30.984,0.5,CF4
+CF4-0484,227.0896,-24.9782,1726.0,10.0,CF4 (Vlos_err assumed),30.974,0.41,CF4
+CF4-0485,273.2771,-50.825,1154.0,10.0,CF4 (Vlos_err assumed),30.974,0.39,CF4
+CF4-0486,59.536,40.6793,852.0,10.0,CF4 (Vlos_err assumed),30.984,0.39,CF4
+CF4-0487,197.5281,-69.6952,1607.0,10.0,CF4 (Vlos_err assumed),30.974,0.55,CF4
+CF4-0488,357.1847,-64.1599,1186.0,10.0,CF4 (Vlos_err assumed),30.984,0.39,CF4
+CF4-0489,193.3471,63.4762,634.0,10.0,CF4 (Vlos_err assumed),30.983,0.24,CF4
+CF4-0490,305.0079,62.9732,1321.0,10.0,CF4 (Vlos_err assumed),30.991,0.276,CF4
+CF4-0491,138.9121,68.7348,854.0,10.0,CF4 (Vlos_err assumed),30.994,0.13,CF4
+CF4-0492,139.0104,38.6947,1222.0,10.0,CF4 (Vlos_err assumed),30.994,0.39,CF4
+CF4-0493,235.1864,-38.3533,1207.0,10.0,CF4 (Vlos_err assumed),30.994,0.4,CF4
+CF4-0494,275.3034,30.4881,1508.0,10.0,CF4 (Vlos_err assumed),30.994,0.64,CF4
+CF4-0495,19.2999,-61.598,1269.0,10.0,CF4 (Vlos_err assumed),31.004,0.39,CF4
+CF4-0496,294.7818,-34.1184,1641.0,10.0,CF4 (Vlos_err assumed),31.004,0.4,CF4
+CF4-0497,341.4782,50.2757,1718.0,10.0,CF4 (Vlos_err assumed),31.004,0.5,CF4
+CF4-0498,140.398,65.1398,864.0,10.0,CF4 (Vlos_err assumed),31.011,0.134,CF4
+CF4-0499,191.1914,7.3289,1387.0,10.0,CF4 (Vlos_err assumed),31.004,0.79,CF4
+CF4-0500,265.9612,22.4214,1104.0,10.0,CF4 (Vlos_err assumed),31.004,0.276,CF4
+CF4-0501,7.9019,65.659,2281.0,10.0,CF4 (Vlos_err assumed),31.004,0.5,CF4
+CF4-0502,130.6924,34.1952,1524.0,10.0,CF4 (Vlos_err assumed),31.014,0.5,CF4
+CF4-0503,96.0606,76.8071,1003.0,10.0,CF4 (Vlos_err assumed),31.016,0.342,CF4
+CF4-0504,91.3892,-38.3377,1748.0,10.0,CF4 (Vlos_err assumed),31.024,0.39,CF4
+CF4-0505,293.9375,5.3357,1831.0,10.0,CF4 (Vlos_err assumed),31.024,0.49,CF4
+CF4-0506,191.2453,83.0484,795.0,10.0,CF4 (Vlos_err assumed),31.027,0.087,CF4
+CF4-0507,218.3755,-58.2325,1711.0,10.0,CF4 (Vlos_err assumed),31.014,0.283,CF4
+CF4-0508,136.9535,51.6699,1273.0,10.0,CF4 (Vlos_err assumed),31.034,0.39,CF4
+CF4-0509,281.4823,62.6151,1946.0,10.0,CF4 (Vlos_err assumed),31.039,0.5,CF4
+CF4-0510,283.9352,74.5198,1257.0,10.0,CF4 (Vlos_err assumed),31.043,0.008,CF4
+CF4-0511,119.9028,-72.7499,1346.0,10.0,CF4 (Vlos_err assumed),31.054,0.39,CF4
+CF4-0512,129.5993,52.8704,1417.0,10.0,CF4 (Vlos_err assumed),31.044,0.4,CF4
+CF4-0513,148.9886,65.8226,900.0,10.0,CF4 (Vlos_err assumed),31.051,0.158,CF4
+CF4-0514,76.5787,35.0376,929.0,10.0,CF4 (Vlos_err assumed),31.044,0.5,CF4
+CF4-0515,250.5909,-49.0495,1258.0,10.0,CF4 (Vlos_err assumed),31.054,0.51,CF4
+CF4-0516,138.0616,12.6955,1267.0,10.0,CF4 (Vlos_err assumed),31.057,0.223,CF4
+CF4-0517,265.5352,-51.6332,1061.0,10.0,CF4 (Vlos_err assumed),31.074,0.4,CF4
+CF4-0518,235.9297,68.1255,1139.0,10.0,CF4 (Vlos_err assumed),31.078,0.399,CF4
+CF4-0519,167.3302,39.6754,738.0,10.0,CF4 (Vlos_err assumed),31.078,0.256,CF4
+CF4-0520,113.943,-56.3155,2085.0,10.0,CF4 (Vlos_err assumed),31.074,0.5,CF4
+CF4-0521,229.9167,86.0709,1272.0,10.0,CF4 (Vlos_err assumed),31.073,0.087,CF4
+CF4-0522,196.5792,49.6194,1480.0,10.0,CF4 (Vlos_err assumed),31.084,0.73,CF4
+CF4-0523,168.6134,-56.5507,1338.0,10.0,CF4 (Vlos_err assumed),31.084,0.39,CF4
+CF4-0524,282.6523,14.8039,1301.0,10.0,CF4 (Vlos_err assumed),31.084,0.39,CF4
+CF4-0525,74.3498,76.2456,1064.0,10.0,CF4 (Vlos_err assumed),31.093,0.26,CF4
+CF4-0526,293.8422,67.9993,1035.0,10.0,CF4 (Vlos_err assumed),31.084,0.39,CF4
+CF4-0527,27.1288,-59.7434,1435.0,10.0,CF4 (Vlos_err assumed),31.104,0.39,CF4
+CF4-0528,354.524,56.5606,1643.0,10.0,CF4 (Vlos_err assumed),31.094,0.5,CF4
+CF4-0529,28.6757,85.33,830.0,10.0,CF4 (Vlos_err assumed),31.094,0.54,CF4
+CF4-0530,334.2725,67.6732,1053.0,10.0,CF4 (Vlos_err assumed),31.094,0.5,CF4
+CF4-0531,137.8402,30.9876,1544.0,10.0,CF4 (Vlos_err assumed),31.104,0.4,CF4
+CF4-0532,104.9058,-42.489,1734.0,10.0,CF4 (Vlos_err assumed),31.098,0.4,CF4
+CF4-0533,210.689,-68.4631,1554.0,10.0,CF4 (Vlos_err assumed),31.104,0.4,CF4
+CF4-0534,242.1571,54.6432,720.0,10.0,CF4 (Vlos_err assumed),31.094,0.5,CF4
+CF4-0535,328.7778,13.0522,2016.0,10.0,CF4 (Vlos_err assumed),31.104,0.39,CF4
+CF4-0536,272.8854,-37.1483,1406.0,10.0,CF4 (Vlos_err assumed),31.104,0.5,CF4
+CF4-0537,179.0608,-50.8918,1671.0,10.0,CF4 (Vlos_err assumed),31.094,0.4,CF4
+CF4-0538,307.6288,34.0684,1421.0,10.0,CF4 (Vlos_err assumed),31.104,0.4,CF4
+CF4-0539,93.9747,-13.5442,1166.0,10.0,CF4 (Vlos_err assumed),31.109,0.201,CF4
+CF4-0540,155.0134,75.0263,1012.0,10.0,CF4 (Vlos_err assumed),31.123,0.329,CF4
+CF4-0541,123.0717,-39.3905,2622.0,10.0,CF4 (Vlos_err assumed),31.124,0.57,CF4
+CF4-0542,194.5524,49.0587,1430.0,10.0,CF4 (Vlos_err assumed),31.124,0.39,CF4
+CF4-0543,128.556,24.9122,2172.0,10.0,CF4 (Vlos_err assumed),31.124,0.5,CF4
+CF4-0544,286.6908,46.9043,1474.0,10.0,CF4 (Vlos_err assumed),31.124,0.49,CF4
+CF4-0545,203.8882,-58.4054,1592.0,10.0,CF4 (Vlos_err assumed),31.134,0.5,CF4
+CF4-0546,142.8045,22.4412,1264.0,10.0,CF4 (Vlos_err assumed),31.144,0.39,CF4
+CF4-0547,138.1571,41.6162,1011.0,10.0,CF4 (Vlos_err assumed),31.144,0.65,CF4
+CF4-0548,232.8665,-59.5019,1122.0,10.0,CF4 (Vlos_err assumed),31.144,0.4,CF4
+CF4-0549,188.3613,-56.3756,1496.0,10.0,CF4 (Vlos_err assumed),31.134,0.4,CF4
+CF4-0550,149.4034,-30.5506,1915.0,10.0,CF4 (Vlos_err assumed),31.144,0.75,CF4
+CF4-0551,247.9311,59.761,1400.0,10.0,CF4 (Vlos_err assumed),31.144,0.54,CF4
+CF4-0552,335.8967,68.7509,1153.0,10.0,CF4 (Vlos_err assumed),31.149,0.193,CF4
+CF4-0553,164.8069,37.3956,694.0,10.0,CF4 (Vlos_err assumed),31.154,0.39,CF4
+CF4-0554,237.8931,-48.3796,1406.0,10.0,CF4 (Vlos_err assumed),31.154,0.79,CF4
+CF4-0555,359.081,59.4367,2206.0,10.0,CF4 (Vlos_err assumed),31.164,0.4,CF4
+CF4-0556,325.9699,71.3411,1132.0,10.0,CF4 (Vlos_err assumed),31.164,0.5,CF4
+CF4-0557,281.1977,67.6473,880.0,10.0,CF4 (Vlos_err assumed),31.168,0.308,CF4
+CF4-0558,163.6604,66.1897,770.0,10.0,CF4 (Vlos_err assumed),31.164,0.4,CF4
+CF4-0559,100.2849,79.3456,1031.0,10.0,CF4 (Vlos_err assumed),31.163,0.153,CF4
+CF4-0560,308.1459,62.7476,1186.0,10.0,CF4 (Vlos_err assumed),31.164,0.39,CF4
+CF4-0561,283.2489,-8.2646,2162.0,10.0,CF4 (Vlos_err assumed),31.174,0.4,CF4
+CF4-0562,3.4606,-63.8656,1433.0,10.0,CF4 (Vlos_err assumed),31.173,0.293,CF4
+CF4-0563,247.753,50.7556,1007.0,10.0,CF4 (Vlos_err assumed),31.174,0.39,CF4
+CF4-0564,136.3517,-63.1037,1694.0,10.0,CF4 (Vlos_err assumed),31.174,0.39,CF4
+CF4-0565,302.7861,49.6353,1339.0,10.0,CF4 (Vlos_err assumed),31.174,0.5,CF4
+CF4-0566,259.1173,-30.7472,1178.0,10.0,CF4 (Vlos_err assumed),31.194,0.39,CF4
+CF4-0567,138.5246,9.0952,1496.0,10.0,CF4 (Vlos_err assumed),31.194,0.5,CF4
+CF4-0568,255.1461,-46.7097,1221.0,10.0,CF4 (Vlos_err assumed),31.185,0.201,CF4
+CF4-0569,310.2235,24.6877,1438.0,10.0,CF4 (Vlos_err assumed),31.184,0.39,CF4
+CF4-0570,274.5169,-41.1917,1299.0,10.0,CF4 (Vlos_err assumed),31.188,0.179,CF4
+CF4-0571,146.2692,62.2902,974.0,10.0,CF4 (Vlos_err assumed),31.204,0.4,CF4
+CF4-0572,145.781,-12.1367,1980.0,10.0,CF4 (Vlos_err assumed),31.204,0.53,CF4
+CF4-0573,145.7169,25.6462,1201.0,10.0,CF4 (Vlos_err assumed),31.204,0.66,CF4
+CF4-0574,143.5967,48.5922,1009.0,10.0,CF4 (Vlos_err assumed),31.204,0.4,CF4
+CF4-0575,104.5637,-44.1045,1774.0,10.0,CF4 (Vlos_err assumed),31.214,0.66,CF4
+CF4-0576,278.7127,30.5841,1282.0,10.0,CF4 (Vlos_err assumed),31.214,0.7,CF4
+CF4-0577,338.4701,37.2971,2172.0,10.0,CF4 (Vlos_err assumed),31.214,0.39,CF4
+CF4-0578,284.5383,-15.0502,1449.0,10.0,CF4 (Vlos_err assumed),31.214,0.41,CF4
+CF4-0579,240.0021,-62.2428,1483.0,10.0,CF4 (Vlos_err assumed),31.214,0.4,CF4
+CF4-0580,165.0319,74.4068,906.0,10.0,CF4 (Vlos_err assumed),31.224,0.4,CF4
+CF4-0581,59.4797,38.3071,905.0,10.0,CF4 (Vlos_err assumed),31.224,0.39,CF4
+CF4-0582,354.0144,-85.2989,1528.0,10.0,CF4 (Vlos_err assumed),31.224,0.4,CF4
+CF4-0583,33.2515,-50.9503,1476.0,10.0,CF4 (Vlos_err assumed),31.223,0.26,CF4
+CF4-0584,63.9296,-55.3557,1605.0,10.0,CF4 (Vlos_err assumed),31.224,0.41,CF4
+CF4-0585,251.2559,-51.9991,1174.0,10.0,CF4 (Vlos_err assumed),31.237,0.096,CF4
+CF4-0586,306.2723,56.7117,1605.0,10.0,CF4 (Vlos_err assumed),31.244,0.5,CF4
+CF4-0587,342.2022,-41.2461,1382.0,10.0,CF4 (Vlos_err assumed),31.244,0.5,CF4
+CF4-0588,335.7499,63.1426,1172.0,10.0,CF4 (Vlos_err assumed),31.244,0.39,CF4
+CF4-0589,287.1541,38.8021,1788.0,10.0,CF4 (Vlos_err assumed),31.244,0.4,CF4
+CF4-0590,299.7141,68.7978,836.0,10.0,CF4 (Vlos_err assumed),31.244,0.4,CF4
+CF4-0591,104.029,74.1611,1264.0,10.0,CF4 (Vlos_err assumed),31.244,0.39,CF4
+CF4-0592,7.1759,63.7457,1318.0,10.0,CF4 (Vlos_err assumed),31.251,0.286,CF4
+CF4-0593,181.5301,-58.6096,1469.0,10.0,CF4 (Vlos_err assumed),31.254,0.188,CF4
+CF4-0594,136.3736,57.7667,1201.0,10.0,CF4 (Vlos_err assumed),31.254,0.5,CF4
+CF4-0595,326.518,54.3863,1409.0,10.0,CF4 (Vlos_err assumed),31.254,0.8,CF4
+CF4-0596,262.8109,22.5006,920.0,10.0,CF4 (Vlos_err assumed),31.254,0.39,CF4
+CF4-0597,95.6923,44.1246,827.0,10.0,CF4 (Vlos_err assumed),31.254,0.39,CF4
+CF4-0598,203.6349,72.2205,1573.0,10.0,CF4 (Vlos_err assumed),31.254,0.5,CF4
+CF4-0599,211.2051,-43.6933,1834.0,10.0,CF4 (Vlos_err assumed),31.254,0.4,CF4
+CF4-0600,317.399,18.9682,1830.0,10.0,CF4 (Vlos_err assumed),31.264,0.39,CF4
+CF4-0601,111.0548,14.5679,1481.0,10.0,CF4 (Vlos_err assumed),31.264,0.4,CF4
+CF4-0602,257.933,-44.7847,989.0,10.0,CF4 (Vlos_err assumed),31.264,0.69,CF4
+CF4-0603,286.051,62.5864,2134.0,10.0,CF4 (Vlos_err assumed),31.264,0.65,CF4
+CF4-0604,227.5858,-20.4387,1786.0,10.0,CF4 (Vlos_err assumed),31.264,0.39,CF4
+CF4-0605,265.5612,-43.5138,1272.0,10.0,CF4 (Vlos_err assumed),31.282,0.072,CF4
+CF4-0606,340.8359,63.2258,1242.0,10.0,CF4 (Vlos_err assumed),31.273,0.21,CF4
+CF4-0607,225.4397,-49.4989,1397.0,10.0,CF4 (Vlos_err assumed),31.274,0.5,CF4
+CF4-0608,241.0818,-34.0632,1344.0,10.0,CF4 (Vlos_err assumed),31.274,0.39,CF4
+CF4-0609,26.4346,50.8793,2071.0,10.0,CF4 (Vlos_err assumed),31.284,0.59,CF4
+CF4-0610,136.1763,34.4532,1510.0,10.0,CF4 (Vlos_err assumed),31.294,0.39,CF4
+CF4-0611,304.9497,-53.6455,1746.0,10.0,CF4 (Vlos_err assumed),31.294,0.4,CF4
+CF4-0612,249.8873,54.7261,1130.0,10.0,CF4 (Vlos_err assumed),31.284,0.39,CF4
+CF4-0613,221.7322,4.0878,1616.0,10.0,CF4 (Vlos_err assumed),31.284,0.48,CF4
+CF4-0614,350.8527,42.9608,1858.0,10.0,CF4 (Vlos_err assumed),31.294,0.5,CF4
+CF4-0615,260.9919,-22.9828,1029.0,10.0,CF4 (Vlos_err assumed),31.294,0.39,CF4
+CF4-0616,1.9319,60.5614,1380.0,10.0,CF4 (Vlos_err assumed),31.294,0.279,CF4
+CF4-0617,147.9539,-54.0974,1536.0,10.0,CF4 (Vlos_err assumed),31.284,0.39,CF4
+CF4-0618,101.9947,53.4532,1938.0,10.0,CF4 (Vlos_err assumed),31.294,0.5,CF4
+CF4-0619,231.6353,-54.2163,1431.0,10.0,CF4 (Vlos_err assumed),31.303,0.07,CF4
+CF4-0620,109.989,-50.6767,1152.0,10.0,CF4 (Vlos_err assumed),31.306,0.225,CF4
+CF4-0621,199.2326,54.1661,1009.0,10.0,CF4 (Vlos_err assumed),31.304,0.73,CF4
+CF4-0622,30.494,-51.672,1719.0,10.0,CF4 (Vlos_err assumed),31.304,0.276,CF4
+CF4-0623,257.6482,-49.6042,981.0,10.0,CF4 (Vlos_err assumed),31.314,0.4,CF4
+CF4-0624,218.5227,-60.4033,1637.0,10.0,CF4 (Vlos_err assumed),31.321,0.055,CF4
+CF4-0625,165.922,-62.7996,1363.0,10.0,CF4 (Vlos_err assumed),31.324,0.5,CF4
+CF4-0626,135.7685,47.5487,1301.0,10.0,CF4 (Vlos_err assumed),31.324,0.4,CF4
+CF4-0627,188.3183,-80.0953,1587.0,10.0,CF4 (Vlos_err assumed),31.334,0.39,CF4
+CF4-0628,211.7121,-44.3641,1888.0,10.0,CF4 (Vlos_err assumed),31.334,0.78,CF4
+CF4-0629,283.1353,29.4765,1673.0,10.0,CF4 (Vlos_err assumed),31.334,0.4,CF4
+CF4-0630,251.95,63.7683,1071.0,10.0,CF4 (Vlos_err assumed),31.334,0.39,CF4
+CF4-0631,111.4345,-76.5211,1558.0,10.0,CF4 (Vlos_err assumed),31.334,0.4,CF4
+CF4-0632,212.2977,-64.9231,1585.0,10.0,CF4 (Vlos_err assumed),31.334,0.5,CF4
+CF4-0633,136.5638,18.756,1636.0,10.0,CF4 (Vlos_err assumed),31.334,0.41,CF4
+CF4-0634,282.8313,14.4855,1420.0,10.0,CF4 (Vlos_err assumed),31.344,0.41,CF4
+CF4-0635,313.9045,49.6105,1384.0,10.0,CF4 (Vlos_err assumed),31.344,0.39,CF4
+CF4-0636,31.4937,6.791,2845.0,10.0,CF4 (Vlos_err assumed),31.344,0.5,CF4
+CF4-0637,328.5879,-46.3885,1693.0,10.0,CF4 (Vlos_err assumed),31.354,0.4,CF4
+CF4-0638,153.8899,-65.4092,1528.0,10.0,CF4 (Vlos_err assumed),31.364,0.39,CF4
+CF4-0639,294.6005,57.6963,1305.0,10.0,CF4 (Vlos_err assumed),31.364,0.5,CF4
+CF4-0640,222.421,-57.5238,1396.0,10.0,CF4 (Vlos_err assumed),31.354,0.4,CF4
+CF4-0641,334.8242,-48.3604,1655.0,10.0,CF4 (Vlos_err assumed),31.354,0.4,CF4
+CF4-0642,146.6061,-13.6851,2633.0,10.0,CF4 (Vlos_err assumed),31.364,0.41,CF4
+CF4-0643,318.6953,13.9748,1670.0,10.0,CF4 (Vlos_err assumed),31.354,0.4,CF4
+CF4-0644,198.3783,47.1997,1653.0,10.0,CF4 (Vlos_err assumed),31.354,0.71,CF4
+CF4-0645,356.6646,61.031,1256.0,10.0,CF4 (Vlos_err assumed),31.364,0.78,CF4
+CF4-0646,23.8676,48.1099,1108.0,10.0,CF4 (Vlos_err assumed),31.364,0.39,CF4
+CF4-0647,135.6085,12.8141,1176.0,10.0,CF4 (Vlos_err assumed),31.364,0.41,CF4
+CF4-0648,32.5105,-51.1135,1789.0,10.0,CF4 (Vlos_err assumed),31.374,0.39,CF4
+CF4-0649,273.5941,59.7079,1145.0,10.0,CF4 (Vlos_err assumed),31.373,0.3,CF4
+CF4-0650,350.5659,-61.8015,1353.0,10.0,CF4 (Vlos_err assumed),31.369,0.6,CF4
+CF4-0651,129.1304,-70.3489,1622.0,10.0,CF4 (Vlos_err assumed),31.374,0.39,CF4
+CF4-0652,281.3826,-40.7096,1350.0,10.0,CF4 (Vlos_err assumed),31.369,0.276,CF4
+CF4-0653,137.9295,8.401,1578.0,10.0,CF4 (Vlos_err assumed),31.374,0.5,CF4
+CF4-0654,246.9674,58.1859,1420.0,10.0,CF4 (Vlos_err assumed),31.374,0.39,CF4
+CF4-0655,253.1411,5.0572,1547.0,10.0,CF4 (Vlos_err assumed),31.374,0.66,CF4
+CF4-0656,306.741,64.3989,1108.0,10.0,CF4 (Vlos_err assumed),31.384,0.4,CF4
+CF4-0657,8.1253,47.9386,1480.0,10.0,CF4 (Vlos_err assumed),31.388,0.39,CF4
+CF4-0658,13.993,-80.1378,1518.0,10.0,CF4 (Vlos_err assumed),31.384,0.39,CF4
+CF4-0659,226.3661,-64.7748,1267.0,10.0,CF4 (Vlos_err assumed),31.384,0.283,CF4
+CF4-0660,353.4542,55.3189,1778.0,10.0,CF4 (Vlos_err assumed),31.384,0.71,CF4
+CF4-0661,32.1154,71.2222,1013.0,10.0,CF4 (Vlos_err assumed),31.384,0.57,CF4
+CF4-0662,147.7845,-29.9781,1016.0,10.0,CF4 (Vlos_err assumed),31.394,0.39,CF4
+CF4-0663,246.3245,41.8195,1243.0,10.0,CF4 (Vlos_err assumed),31.404,0.5,CF4
+CF4-0664,33.4871,-51.0797,1774.0,10.0,CF4 (Vlos_err assumed),31.405,0.297,CF4
+CF4-0665,182.5193,-56.5486,1402.0,10.0,CF4 (Vlos_err assumed),31.407,0.236,CF4
+CF4-0666,346.5494,62.3595,1015.0,10.0,CF4 (Vlos_err assumed),31.404,0.41,CF4
+CF4-0667,240.41,60.7712,1944.0,10.0,CF4 (Vlos_err assumed),31.409,0.66,CF4
+CF4-0668,319.2567,-57.9933,1897.0,10.0,CF4 (Vlos_err assumed),31.404,0.5,CF4
+CF4-0669,229.785,-53.3358,1034.0,10.0,CF4 (Vlos_err assumed),31.404,0.4,CF4
+CF4-0670,290.7596,33.8333,1811.0,10.0,CF4 (Vlos_err assumed),31.404,0.39,CF4
+CF4-0671,305.6306,57.4951,1558.0,10.0,CF4 (Vlos_err assumed),31.404,0.5,CF4
+CF4-0672,349.8807,35.7219,2265.0,10.0,CF4 (Vlos_err assumed),31.404,0.5,CF4
+CF4-0673,229.7143,62.7799,1037.0,10.0,CF4 (Vlos_err assumed),31.414,0.77,CF4
+CF4-0674,338.6032,-30.9993,2138.0,10.0,CF4 (Vlos_err assumed),31.414,0.4,CF4
+CF4-0675,170.0903,-12.4717,2078.0,10.0,CF4 (Vlos_err assumed),31.414,0.41,CF4
+CF4-0676,151.6996,67.7889,809.0,10.0,CF4 (Vlos_err assumed),31.414,0.4,CF4
+CF4-0677,135.534,25.1937,1494.0,10.0,CF4 (Vlos_err assumed),31.414,0.39,CF4
+CF4-0678,234.9139,45.7511,1715.0,10.0,CF4 (Vlos_err assumed),31.414,0.73,CF4
+CF4-0679,249.339,2.9377,1639.0,10.0,CF4 (Vlos_err assumed),31.421,0.384,CF4
+CF4-0680,337.7492,36.9814,2208.0,10.0,CF4 (Vlos_err assumed),31.414,0.64,CF4
+CF4-0681,353.1624,54.4526,1693.0,10.0,CF4 (Vlos_err assumed),31.424,0.4,CF4
+CF4-0682,158.9316,22.7583,1441.0,10.0,CF4 (Vlos_err assumed),31.424,0.39,CF4
+CF4-0683,350.9954,-36.3411,2439.0,10.0,CF4 (Vlos_err assumed),31.424,0.4,CF4
+CF4-0684,289.5098,65.915,1321.0,10.0,CF4 (Vlos_err assumed),31.424,0.71,CF4
+CF4-0685,301.8692,54.2007,1366.0,10.0,CF4 (Vlos_err assumed),31.434,0.4,CF4
+CF4-0686,1.1245,-45.942,2252.0,10.0,CF4 (Vlos_err assumed),31.444,0.5,CF4
+CF4-0687,230.0834,57.1762,1236.0,10.0,CF4 (Vlos_err assumed),31.436,0.327,CF4
+CF4-0688,101.975,32.398,1164.0,10.0,CF4 (Vlos_err assumed),31.434,0.39,CF4
+CF4-0689,74.3944,-32.8252,1676.0,10.0,CF4 (Vlos_err assumed),31.434,0.5,CF4
+CF4-0690,270.9719,-28.8167,1245.0,10.0,CF4 (Vlos_err assumed),31.434,0.39,CF4
+CF4-0691,213.4355,31.6021,2212.0,10.0,CF4 (Vlos_err assumed),31.444,0.58,CF4
+CF4-0692,180.7805,-61.672,2106.0,10.0,CF4 (Vlos_err assumed),31.434,0.39,CF4
+CF4-0693,31.4197,-36.3741,1413.0,10.0,CF4 (Vlos_err assumed),31.444,0.39,CF4
+CF4-0694,241.7275,-51.6793,993.0,10.0,CF4 (Vlos_err assumed),31.434,0.4,CF4
+CF4-0695,104.5137,26.7905,1552.0,10.0,CF4 (Vlos_err assumed),31.434,0.55,CF4
+CF4-0696,5.6779,-42.7625,2629.0,10.0,CF4 (Vlos_err assumed),31.444,0.4,CF4
+CF4-0697,195.4615,-68.2407,1608.0,10.0,CF4 (Vlos_err assumed),31.444,0.4,CF4
+CF4-0698,141.3245,23.9857,1011.0,10.0,CF4 (Vlos_err assumed),31.454,0.63,CF4
+CF4-0699,138.4282,60.1088,1076.0,10.0,CF4 (Vlos_err assumed),31.446,0.082,CF4
+CF4-0700,280.847,-21.9268,1393.0,10.0,CF4 (Vlos_err assumed),31.448,0.158,CF4
+CF4-0701,285.5494,52.3934,1144.0,10.0,CF4 (Vlos_err assumed),31.454,0.39,CF4
+CF4-0702,164.6259,-67.6492,1872.0,10.0,CF4 (Vlos_err assumed),31.466,0.276,CF4
+CF4-0703,229.7369,-55.7133,1238.0,10.0,CF4 (Vlos_err assumed),31.466,0.042,CF4
+CF4-0704,236.6231,-53.8838,1470.0,10.0,CF4 (Vlos_err assumed),31.463,0.013,CF4
+CF4-0705,304.0371,64.1329,1165.0,10.0,CF4 (Vlos_err assumed),31.464,0.39,CF4
+CF4-0706,291.1667,-15.406,1168.0,10.0,CF4 (Vlos_err assumed),31.464,0.41,CF4
+CF4-0707,308.7002,25.298,1873.0,10.0,CF4 (Vlos_err assumed),31.474,0.41,CF4
+CF4-0708,153.3906,69.7831,846.0,10.0,CF4 (Vlos_err assumed),31.472,0.249,CF4
+CF4-0709,280.7577,-34.7483,1300.0,10.0,CF4 (Vlos_err assumed),31.474,0.5,CF4
+CF4-0710,135.223,17.7646,2461.0,10.0,CF4 (Vlos_err assumed),31.474,0.39,CF4
+CF4-0711,45.6511,16.7367,2744.0,10.0,CF4 (Vlos_err assumed),31.474,0.57,CF4
+CF4-0712,258.5551,10.0395,1531.0,10.0,CF4 (Vlos_err assumed),31.474,0.6,CF4
+CF4-0713,163.4911,-63.3246,1362.0,10.0,CF4 (Vlos_err assumed),31.484,0.4,CF4
+CF4-0714,72.1318,49.3709,1865.0,10.0,CF4 (Vlos_err assumed),31.484,0.78,CF4
+CF4-0715,351.132,-53.7906,1993.0,10.0,CF4 (Vlos_err assumed),31.484,0.61,CF4
+CF4-0716,236.1971,40.3741,1332.0,10.0,CF4 (Vlos_err assumed),31.484,0.39,CF4
+CF4-0717,227.6614,-54.931,1139.0,10.0,CF4 (Vlos_err assumed),31.484,0.4,CF4
+CF4-0718,340.4571,55.7568,1535.0,10.0,CF4 (Vlos_err assumed),31.484,0.39,CF4
+CF4-0719,182.0576,71.3155,1848.0,10.0,CF4 (Vlos_err assumed),31.484,0.43,CF4
+CF4-0720,235.3109,-15.8328,1823.0,10.0,CF4 (Vlos_err assumed),31.484,0.39,CF4
+CF4-0721,130.827,-21.0615,2797.0,10.0,CF4 (Vlos_err assumed),31.484,0.39,CF4
+CF4-0722,9.5252,38.7298,1889.0,10.0,CF4 (Vlos_err assumed),31.494,0.39,CF4
+CF4-0723,240.8812,69.9098,1046.0,10.0,CF4 (Vlos_err assumed),31.494,0.4,CF4
+CF4-0724,240.7978,49.6308,1176.0,10.0,CF4 (Vlos_err assumed),31.494,0.39,CF4
+CF4-0725,239.9775,-56.6784,1669.0,10.0,CF4 (Vlos_err assumed),31.49,0.044,CF4
+CF4-0726,230.641,66.3784,642.0,10.0,CF4 (Vlos_err assumed),31.503,0.29,CF4
+CF4-0727,338.3565,-82.4233,1649.0,10.0,CF4 (Vlos_err assumed),31.505,0.241,CF4
+CF4-0728,178.0612,-49.2231,2647.0,10.0,CF4 (Vlos_err assumed),31.504,0.78,CF4
+CF4-0730,247.0425,22.7022,2079.0,10.0,CF4 (Vlos_err assumed),31.504,0.41,CF4
+CF4-0731,227.5578,44.7191,1460.0,10.0,CF4 (Vlos_err assumed),31.504,0.4,CF4
+CF4-0732,212.1415,-58.2222,1307.0,10.0,CF4 (Vlos_err assumed),31.504,0.4,CF4
